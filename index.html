@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dettaglio Transazione</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #05060b;
+      background-image: radial-gradient(circle at 50% 0%, #111538 0%, #05060b 55%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Avatar con icona freccia */
+    .avatar-wrapper {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      margin-top: 14px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #5885e8;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+    }
+
+    .arrow-badge {
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 22px;
+      height: 22px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #060811;
+    }
+
+    .arrow-badge svg {
+      width: 12px;
+      height: 12px;
+      stroke: #090b1a;
+      stroke-width: 2.8;
+      fill: none;
+    }
+
+    /* Intestazione */
+    .subtitle {
+      font-size: 13.5px;
+      color: #e5e7eb;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .amount {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      margin-bottom: 12px;
+    }
+
+    .status-date {
+      font-size: 13.5px;
+      color: #9ca3af;
+      margin-bottom: 28px;
+    }
+
+    /* Schede (Cards) */
+    .card {
+      width: 100%;
+      background-color: rgba(22, 24, 33, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .card-label {
+      font-size: 13px;
+      color: #8e929d;
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .card-value {
+      font-size: 15px;
+      color: #ffffff;
+      font-weight: 400;
+    }
+
+    /* Timeline */
+    .timeline-title {
+      font-size: 13.5px;
+      color: #8e929d;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-item {
+      display: flex;
+      position: relative;
+      padding-bottom: 22px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 14px;
+      width: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #26b38c;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .line {
+      width: 3px;
+      background-color: #26b38c;
+      flex-grow: 1;
+      border-radius: 1.5px;
+      margin-top: 6px;
+      margin-bottom: -16px;
+    }
+
+    .timeline-content {
+      flex: 1;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: #8e929d;
+      line-height: 1.45;
+    }
+
+    .step-desc-long {
+      font-size: 12.5px;
+      color: #8e929d;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    /* Nuova Scheda Dettagli Beneficiario */
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .details-row:first-child {
+      padding-top: 2px;
+    }
+
+    .details-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .details-label {
+      font-size: 13.5px;
+      color: #8e929d;
+      width: 40%;
+      line-height: 1.35;
+    }
+
+    .details-value {
+      font-size: 13.5px;
+      color: #ffffff;
+      text-align: right;
+      width: 60%;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    /* Logo Banca */
+    .bank-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bank-logo {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Avatar e Badge -->
+    <div class="avatar-wrapper">
+      <div class="avatar">BM</div>
+      <div class="arrow-badge">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Intestazione -->
+    <div class="subtitle">Inviato da Bianca M</div>
+    <div class="amount">420 €</div>
+    <div class="status-date">Transazione completata · 11 dic, 15:04</div>
+
+    <!-- Scheda Causale -->
+    <div class="card">
+      <div class="card-label">Causale</div>
+      <div class="card-value">Clothes</div>
+    </div>
+
+    <!-- Scheda Bonifico completato -->
+    <div class="card">
+      <div class="timeline-title">Bonifico completato</div>
+      <div class="timeline">
+        
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <div class="dot"></div>
+            <div class="line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="step-title">Verificato da Revolut</div>
+            <div class="step-desc">11 dic, 15:04</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <div class="dot"></div>
+            <div class="line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="step-title">Inviato alla banca del destinatario</div>
+            <div class="step-desc">11 dic, 15:04</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <div class="dot"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="step-title">Ricevuto dalla banca del destinatario</div>
+            <div class="step-desc-long">
+              11 dic, 15:04 · Il bonifico è stato completato da Revolut e i fondi sono presso la banca del beneficiario. Alcune banche potrebbero impiegare più tempo per accreditare i fondi sul conto del beneficiario. Contatta la banca del beneficiario in caso di domande.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scheda Beneficiario -->
+    <div class="card">
+      <div class="details-row">
+        <div class="details-label">Nome del beneficiario</div>
+        <div class="details-value">Xuzhou Meiwutong Trading Co Ltd</div>
+      </div>
+      <div class="details-row">
+        <div class="details-label">Banca del beneficiario</div>
+        <div class="details-value">
+          <div class="bank-wrapper">
+            <!-- Icona a raggiera / punti (Banking Circle) -->
+            <svg class="bank-logo" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="3.5" r="1.5" fill="#ffffff" opacity="0.6"/>
+              <circle cx="18" cy="6" r="1.5" fill="#ffffff" opacity="0.7"/>
+              <circle cx="20.5" cy="12" r="1.5" fill="#ffffff"/>
+              <circle cx="18" cy="18" r="1.5" fill="#ffffff" opacity="0.7"/>
+              <circle cx="12" cy="20.5" r="1.5" fill="#ffffff" opacity="0.6"/>
+              <circle cx="6" cy="18" r="1.5" fill="#ffffff" opacity="0.5"/>
+              <circle cx="3.5" cy="12" r="1.5" fill="#ffffff" opacity="0.4"/>
+              <circle cx="6" cy="6" r="1.5" fill="#ffffff" opacity="0.5"/>
+              <circle cx="12" cy="12" r="2.5" fill="#ffffff"/>
+            </svg>
+            <span>Banking Circle S.A.</span>
+          </div>
+        </div>
+      </div>
+      <div class="details-row">
+        <div class="details-label">IBAN</div>
+        <div class="details-value">DE47 2022 0800 0048 6621 87</div>
+      </div>
+      <div class="details-row">
+        <div class="details-label">BIC/SWIFT</div>
+        <div class="details-value">SXPYDEHH</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
