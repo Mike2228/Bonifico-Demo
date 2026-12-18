@@ -6,9 +6,9 @@
   <title>Dettaglio Transazione</title>
   <style>
     :root {
-      --bg-glow: #1b2d6b;
-      --bg-top: #0b1128;
-      --bg-base: #05060a;
+      --bg-glow: #0c1638;
+      --bg-top: #050919;
+      --bg-base: #030408;
       --card-bg: #101218;
       --card-bg-hover: #13161e;
       --card-border: rgba(255, 255, 255, 0.065);
@@ -38,8 +38,8 @@
       min-height: 100vh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 80% 34% at 50% -4%, rgba(52, 82, 182, 0.42) 0%, rgba(22, 34, 82, 0.18) 52%, rgba(5, 6, 10, 0) 100%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 28%, #030407 100%);
+        radial-gradient(ellipse 66% 24% at 50% -2%, rgba(20, 38, 98, 0.36) 0%, rgba(7, 13, 36, 0.16) 54%, rgba(3, 4, 8, 0) 100%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 26%, #020306 100%);
       color: var(--text-primary);
       display: flex;
       justify-content: center;
@@ -83,9 +83,9 @@
 
     .avatar-wrap {
       position: relative;
-      width: 48px;
-      height: 48px;
-      margin-bottom: 12px;
+      width: 60px;
+      height: 60px;
+      margin-bottom: 14px;
     }
 
     .avatar {
@@ -94,32 +94,32 @@
       border-radius: 50%;
       background: linear-gradient(145deg, #7ea0f0 0%, var(--avatar-blue) 100%);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.2px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      letter-spacing: -0.25px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .avatar-arrow {
       position: absolute;
       right: -2px;
       bottom: -2px;
-      width: 17px;
-      height: 17px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2px solid #0a0f22;
+      border: 2.5px solid #040712;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .avatar-arrow svg {
-      width: 9px;
-      height: 9px;
+      width: 11px;
+      height: 11px;
       stroke: #080b12;
       stroke-width: 2.8;
       fill: none;
@@ -770,7 +770,7 @@
       ro: { modal: "Limbă", sender: "Trimis de {sender}", status: "Finalizat · {date}", reason: "Detalii", timeline: "Transfer finalizat", s1: "Verificat de Revolut", s2: "Trimis către banca destinatarului", s3: "Primit de banca destinatarului", d3: "{date} · Transferul a fost finalizat de Revolut, iar fondurile se află la banca beneficiarului.", ben: "Numele beneficiarului", bank: "Banca beneficiarului", promoTitle: "Deschide un cont Revolut", promoSub: "Acasă sau în străinătate, local sau global: circulă liber.\nÎnscrie-te gratuit într-o clipă", cta: "Descarcă aplicația" },
       ru: { modal: "Язык", sender: "Отправлено: {sender}", status: "Завершено · {date}", reason: "Назначение", timeline: "Перевод завершён", s1: "Проверено Revolut", s2: "Отправлено в банк получателя", s3: "Получено банком получателя", d3: "{date} · Revolut завершил перевод, средства находятся в банке бенефициара.", ben: "Имя бенефициара", bank: "Банк бенефициара", promoTitle: "Откройте счёт Revolut", promoSub: "Дома или за рубежом, локально или глобально: свободно.\nЗарегистрируйтесь бесплатно за минуту", cta: "Скачать приложение" },
       sk: { modal: "Jazyk", sender: "Odoslal(a) {sender}", status: "Dokončené · {date}", reason: "Účel", timeline: "Prevod dokončený", s1: "Overené spoločnosťou Revolut", s2: "Odoslané do banky príjemcu", s3: "Prijaté bankou príjemcu", d3: "{date} · Revolut prevod dokončil a prostriedky sú v banke príjemcu.", ben: "Meno príjemcu", bank: "Banka príjemcu", promoTitle: "Otvorte si účet Revolut", promoSub: "Doma aj v zahraničí, lokálne aj globálne: pohybujte sa slobodne.\nZaregistrujte sa zadarmo raz-dva", cta: "Stiahnuť aplikáciu" },
-      sv: { modal: "Språk", sender: "Skickat av {sender}", status: "Slutförd · {date}", reason: "Referens", timeline: "Överföringen slutförd", s1: "Verifierad av Revolut", s2: "Skickad till mottagarens bank", s3: "Mottagen av mottagarens bank", d3: "{date} · Överföringen slutfördes av Revolut och medlen finns hos mottagarens bank.", ben: "Mottagarens namn", bank: "Mottagarens bank", promoTitle: "Öppna ett Revolut-konto", promoSub: "Hemma eller utomlands, lokalt eller globalt: rör dig fritt.\nRegistrera dig kostnadsfritt på ett ögonblick", cta: "Skaffa appen" }
+      sv: { modal: "Språk", sender: "Skickat av {sender}", status: "Slutförd · {date}", reason: "Referens", timeline: "Överföringen slutförd", s1: "Verifierad av Revolut", s2: "Skickad till mottagarens bank", s3: "Mottagen av mottagarens bank", d3: "{date} · Överföringen slutfördes av Revolut och medlen finns hos mottagarens bank.", ben: "Mottagarens navn", bank: "Mottagarens bank", promoTitle: "Öppna ett Revolut-konto", promoSub: "Hemma eller utomlands, lokalt eller globalt: rör dig fritt.\nRegistrera dig kostnadsfritt på ett ögonblick", cta: "Skaffa appen" }
     };
 
     const params = new URLSearchParams(window.location.search);
