@@ -20,7 +20,7 @@
       --radius-card: 14px;
       --radius-banner: 16px;
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, Helvetica, Arial, sans-serif;
     }
 
     * {
@@ -94,8 +94,8 @@
       border-radius: 50%;
       background: linear-gradient(145deg, #7ea0f0 0%, var(--avatar-blue) 100%);
       color: #ffffff;
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -125,26 +125,28 @@
       fill: none;
     }
 
+    /* Segoe UI 10.5pt (= 14px) */
     .tx-sender {
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: #dfe4ee;
       margin-bottom: 6px;
     }
 
+    /* 42pt, grassetto ridotto */
     .tx-amount {
-      font-size: 48px;
-      font-weight: 800;
-      letter-spacing: -1.4px;
-      line-height: 1.05;
+      font-size: 42pt;
+      font-weight: 600;
+      letter-spacing: -1.2px;
+      line-height: 1.06;
       color: #ffffff;
       margin-bottom: 8px;
       font-variant-numeric: tabular-nums;
     }
 
     .tx-status {
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-secondary);
     }
 
@@ -165,22 +167,22 @@
     }
 
     .card-label {
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .card-value {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-primary);
     }
 
     /* Timeline bonifico */
     .timeline-head {
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-muted);
       margin-bottom: 16px;
     }
@@ -213,7 +215,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--accent-green);
-      margin-top: 5px;
+      margin-top: 6px;
       box-shadow: 0 0 0 3px rgba(34, 181, 142, 0.14);
     }
 
@@ -223,22 +225,22 @@
       background: var(--accent-green);
       border-radius: 2px;
       margin-top: 6px;
-      margin-bottom: -12px;
+      margin-bottom: -13px;
       opacity: 0.9;
     }
 
     .timeline-title {
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-primary);
       margin-bottom: 3px;
     }
 
     .timeline-desc {
-      font-size: 12.2px;
+      font-size: 10.5pt;
       font-weight: 400;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     /* Dettagli beneficiario */
@@ -261,15 +263,15 @@
     }
 
     .detail-key {
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
     .detail-val {
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 10.5pt;
+      font-weight: 400;
       color: var(--text-primary);
       text-align: end;
       font-variant-numeric: tabular-nums;
@@ -280,7 +282,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-weight: 600;
+      font-weight: 400;
     }
 
     .bank-svg {
@@ -299,7 +301,7 @@
       margin-top: 2px;
       margin-bottom: 24px;
       background:
-        radial-gradient(circle at 80% 52%, rgba(255, 255, 255, 0.09) 0%, rgba(16, 18, 24, 0) 58%),
+        radial-gradient(circle at 80% 52%, rgba(255, 255, 255, 0.08) 0%, rgba(16, 18, 24, 0) 58%),
         linear-gradient(92deg, #0d1016 0%, #121620 55%, #1b212d 100%);
       border: 1px solid rgba(255, 255, 255, 0.07);
       min-height: 174px;
@@ -315,18 +317,18 @@
     }
 
     .promo-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.35px;
+      font-size: 16pt;
+      font-weight: 600;
+      letter-spacing: -0.3px;
       line-height: 1.2;
       color: #ffffff;
       margin-bottom: 8px;
     }
 
     .promo-sub {
-      font-size: 12px;
+      font-size: 10.5pt;
       font-weight: 400;
-      line-height: 1.48;
+      line-height: 1.45;
       color: #a5adbc;
       margin-bottom: 16px;
     }
@@ -340,8 +342,8 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 10.5pt;
+      font-weight: 500;
       text-decoration: none;
       transition: background-color 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
     }
@@ -354,14 +356,22 @@
       transform: scale(0.97);
     }
 
+    /* Immagine reale delle monete */
     .promo-art {
       position: absolute;
-      top: -10px;
-      inset-inline-end: -8px;
-      width: 52%;
-      height: calc(100% + 20px);
+      top: 0;
+      inset-inline-end: 0;
+      width: 48%;
+      height: 100%;
       z-index: 1;
       pointer-events: none;
+    }
+
+    .promo-img {
+      object-fit: cover;
+      object-position: 75% center;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 52%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 24%, #000 52%);
     }
 
     /* Selettore lingua footer */
@@ -372,8 +382,8 @@
       background: transparent;
       border: none;
       color: #e0e5ee;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 10.5pt;
+      font-weight: 400;
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
@@ -406,7 +416,7 @@
       background: #1f2533;
       color: #e6ebf2;
       font-size: 8px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
     }
 
@@ -420,7 +430,7 @@
       background: #ffffff;
       color: #0b0d12;
       font-size: 8px;
-      font-weight: 800;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -431,7 +441,7 @@
       width: 12px;
       height: 12px;
       stroke: #a1a8b6;
-      stroke-width: 2.3;
+      stroke-width: 2.2;
       fill: none;
     }
 
@@ -503,8 +513,8 @@
     }
 
     .modal-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 12pt;
+      font-weight: 600;
       color: #ffffff;
     }
 
@@ -534,8 +544,8 @@
       background: transparent;
       border: none;
       color: #f2f5f9;
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 10.5pt;
+      font-weight: 400;
       padding: 11px 12px;
       border-radius: 14px;
       cursor: pointer;
@@ -555,7 +565,7 @@
 
     @media (max-width: 600px) {
       .tx-amount {
-        font-size: 42px;
+        font-size: 38pt;
       }
       .card {
         padding: 15px 18px;
@@ -565,11 +575,10 @@
         padding: 18px 10px 18px 18px;
       }
       .promo-title {
-        font-size: 18px;
+        font-size: 14pt;
       }
       .promo-art {
-        width: 170px;
-        inset-inline-end: -34px;
+        width: 46%;
       }
     }
   </style>
@@ -683,49 +692,7 @@
         </a>
       </div>
 
-      <!-- Se hai una foto/PNG reale delle monete, sostituisci questo SVG con:
-           <img class="promo-art" src="assets/revolut-coins.png" alt="" style="object-fit: cover; object-position: right center;" /> -->
-      <svg class="promo-art" viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
-        <defs>
-          <linearGradient id="metalGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f2f5fa"/>
-            <stop offset="45%" stop-color="#8b93a2"/>
-            <stop offset="100%" stop-color="#1f242e"/>
-          </linearGradient>
-          <linearGradient id="metalGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#c9d0dc"/>
-            <stop offset="55%" stop-color="#484f5c"/>
-            <stop offset="100%" stop-color="#0d1016"/>
-          </linearGradient>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e5c985"/>
-            <stop offset="50%" stop-color="#9a7d3d"/>
-            <stop offset="100%" stop-color="#2e2410"/>
-          </linearGradient>
-          <radialGradient id="coinGlow" cx="65%" cy="55%" r="60%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="360" height="210" fill="url(#coinGlow)"/>
-        <g transform="translate(305, 18) rotate(28)">
-          <ellipse cx="0" cy="0" rx="54" ry="74" fill="url(#metalGrad2)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-          <ellipse cx="-9" cy="0" rx="45" ry="63" fill="#131720"/>
-        </g>
-        <g transform="translate(274, 62) rotate(28)">
-          <ellipse cx="0" cy="0" rx="56" ry="76" fill="url(#metalGrad1)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-          <ellipse cx="-9" cy="0" rx="47" ry="65" fill="#10141c"/>
-        </g>
-        <g transform="translate(245, 108) rotate(28)">
-          <ellipse cx="0" cy="0" rx="56" ry="76" fill="url(#goldGrad)" stroke="rgba(255,230,170,0.35)" stroke-width="1.5"/>
-          <ellipse cx="-9" cy="0" rx="47" ry="65" fill="#12151d"/>
-        </g>
-        <g transform="translate(222, 152) rotate(26)">
-          <ellipse cx="0" cy="0" rx="58" ry="78" fill="url(#metalGrad1)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
-          <ellipse cx="-10" cy="0" rx="48" ry="66" fill="#0d1016"/>
-          <path d="M-20,-28 H12 C26,-28 34,-19 34,-7 C34,5 26,12 15,15 L36,38 H18 L2,17 H-6 V38 H-20 Z M-6,-16 V3 H11 C16,3 20,-1 20,-7 C20,-13 16,-16 11,-16 Z" fill="url(#metalGrad1)" opacity="0.94"/>
-        </g>
-      </svg>
+      <img class="promo-art promo-img" src="assets/revolut-coins.png" alt="" />
     </section>
 
     <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">
