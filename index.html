@@ -6,19 +6,19 @@
   <title>Dettaglio Transazione</title>
   <style>
     :root {
-      --bg-top: #060916;
-      --bg-base: #020306;
-      --card-bg: #080a0f;
-      --card-border: rgba(255, 255, 255, 0.045);
-      --text-primary: #f2f4f8;
-      --text-secondary: #8d94a2;
-      --text-muted: #6c727f;
-      --accent-green: #20b38c;
-      --avatar-blue: #658ce6;
+      --bg-top: #090e22;
+      --bg-base: #040508;
+      --card-bg: #0c0e13;
+      --card-border: rgba(255, 255, 255, 0.055);
+      --text-primary: #eef1f6;
+      --text-secondary: #9aa2b0;
+      --text-muted: #7c8391;
+      --accent-green: #20b48d;
+      --avatar-blue: #678fe8;
       --radius-card: 12px;
       --radius-banner: 14px;
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     * {
@@ -36,12 +36,12 @@
       min-height: 100vh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 68% 24% at 50% 0%, rgba(25, 42, 108, 0.32) 0%, rgba(8, 12, 30, 0.1) 58%, rgba(2, 3, 6, 0) 100%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 24%, #010204 100%);
+        radial-gradient(ellipse 64% 22% at 50% 0%, rgba(30, 50, 126, 0.34) 0%, rgba(9, 14, 34, 0.12) 56%, rgba(4, 5, 8, 0) 100%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 26%, #030406 100%);
       color: var(--text-primary);
       display: flex;
       justify-content: center;
-      padding: 34px 18px 64px;
+      padding: 36px 18px 64px;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -52,7 +52,7 @@
 
     .page-shell {
       width: 100%;
-      max-width: 700px;
+      max-width: 720px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -76,14 +76,14 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .avatar-wrap {
       position: relative;
       width: 44px;
       height: 44px;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
     }
 
     .avatar {
@@ -108,7 +108,7 @@
       height: 15px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2px solid #050814;
+      border: 2px solid #060917;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -125,17 +125,17 @@
     .tx-sender {
       font-size: 12.5px;
       font-weight: 500;
-      color: #cfd5df;
-      margin-bottom: 5px;
+      color: #d6dce6;
+      margin-bottom: 6px;
     }
 
     .tx-amount {
-      font-size: 46px;
+      font-size: 48px;
       font-weight: 800;
-      letter-spacing: -1.35px;
-      line-height: 1.06;
+      letter-spacing: -1.4px;
+      line-height: 1.05;
       color: #ffffff;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -151,20 +151,20 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: var(--radius-card);
-      padding: 15px 20px;
-      margin-bottom: 11px;
+      padding: 16px 22px;
+      margin-bottom: 12px;
       transition: border-color 0.2s var(--ease-smooth);
     }
 
     .card:hover {
-      border-color: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.11);
     }
 
     .card-label {
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .card-value {
@@ -178,7 +178,7 @@
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
 
     .timeline {
@@ -188,7 +188,7 @@
 
     .timeline-row {
       display: flex;
-      padding-bottom: 16px;
+      padding-bottom: 17px;
     }
 
     .timeline-row:last-child {
@@ -218,7 +218,7 @@
       background: var(--accent-green);
       border-radius: 2px;
       margin-top: 5px;
-      margin-bottom: -11px;
+      margin-bottom: -12px;
     }
 
     .timeline-title {
@@ -229,10 +229,10 @@
     }
 
     .timeline-desc {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 400;
-      color: var(--text-secondary);
-      line-height: 1.48;
+      color: #a6aebc;
+      line-height: 1.5;
     }
 
     /* Details table */
@@ -241,7 +241,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 9px 0;
+      padding: 10px 0;
     }
 
     .detail-row:first-child {
@@ -290,9 +290,11 @@
       overflow: hidden;
       margin-top: 2px;
       margin-bottom: 22px;
-      background: linear-gradient(95deg, #07090d 0%, #0b0e14 54%, #131822 100%);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      min-height: 164px;
+      background:
+        radial-gradient(circle at 82% 55%, rgba(255, 255, 255, 0.08) 0%, rgba(12, 14, 19, 0) 58%),
+        linear-gradient(90deg, #0b0d12 0%, #0e1118 52%, #171c26 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      min-height: 174px;
       display: flex;
       align-items: center;
     }
@@ -300,44 +302,44 @@
     .promo-body {
       position: relative;
       z-index: 2;
-      width: 58%;
-      padding: 22px 14px 22px 24px;
+      width: 56%;
+      padding: 24px 16px 24px 24px;
     }
 
     .promo-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.35px;
       line-height: 1.2;
       color: #ffffff;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .promo-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 400;
-      line-height: 1.45;
-      color: #939aa8;
-      margin-bottom: 14px;
+      line-height: 1.48;
+      color: #a1a8b6;
+      margin-bottom: 16px;
     }
 
     .promo-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
       transition: background-color 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
     }
 
     .promo-cta:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .promo-cta:active {
@@ -346,10 +348,10 @@
 
     .promo-art {
       position: absolute;
-      top: 0;
-      inset-inline-end: 0;
-      width: 48%;
-      height: 100%;
+      top: -12px;
+      inset-inline-end: -10px;
+      width: 52%;
+      height: calc(100% + 24px);
       z-index: 1;
       pointer-events: none;
     }
@@ -361,7 +363,7 @@
       gap: 7px;
       background: transparent;
       border: none;
-      color: #d7dde7;
+      color: #dce2ec;
       font-size: 12.5px;
       font-weight: 600;
       padding: 6px 12px;
@@ -532,15 +534,15 @@
         font-size: 42px;
       }
       .promo-body {
-        width: 68%;
+        width: 66%;
         padding: 18px 10px 18px 18px;
       }
       .promo-title {
         font-size: 18px;
       }
       .promo-art {
-        width: 145px;
-        inset-inline-end: -28px;
+        width: 170px;
+        inset-inline-end: -34px;
       }
     }
   </style>
@@ -616,8 +618,8 @@
         <div class="detail-val">
           <span class="bank-inline">
             <svg class="bank-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="16" cy="16" r="6" fill="#ffffff"/>
-              <g stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+              <circle cx="16" cy="16" r="5.5" fill="#ffffff"/>
+              <g stroke="#ffffff" stroke-width="2" stroke-linecap="round">
                 <line x1="16" y1="2.5" x2="16" y2="7.5"/>
                 <line x1="16" y1="24.5" x2="16" y2="29.5"/>
                 <line x1="2.5" y1="16" x2="7.5" y2="16"/>
@@ -626,14 +628,6 @@
                 <line x1="22.0" y1="22.0" x2="25.55" y2="25.55"/>
                 <line x1="25.55" y1="6.45" x2="22.0" y2="10.0"/>
                 <line x1="10.0" y1="22.0" x2="6.45" y2="25.55"/>
-                <line x1="10.8" y1="3.6" x2="12.6" y2="8.2"/>
-                <line x1="19.4" y1="23.8" x2="21.2" y2="28.4"/>
-                <line x1="3.6" y1="21.2" x2="8.2" y2="19.4"/>
-                <line x1="23.8" y1="12.6" x2="28.4" y2="10.8"/>
-                <line x1="21.2" y1="3.6" x2="19.4" y2="8.2"/>
-                <line x1="12.6" y1="23.8" x2="10.8" y2="28.4"/>
-                <line x1="3.6" y1="10.8" x2="8.2" y2="12.6"/>
-                <line x1="23.8" y1="19.4" x2="28.4" y2="21.2"/>
               </g>
             </svg>
             <span id="i18n-bank-brand">Banking Circle</span>
@@ -662,39 +656,46 @@
         </a>
       </div>
 
-      <svg class="promo-art" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
+      <svg class="promo-art" viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
         <defs>
-          <linearGradient id="revSilver" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e7ecf4"/>
-            <stop offset="52%" stop-color="#7f8694"/>
-            <stop offset="100%" stop-color="#222731"/>
+          <linearGradient id="metalGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f2f5fa"/>
+            <stop offset="45%" stop-color="#8b93a2"/>
+            <stop offset="100%" stop-color="#1f242e"/>
           </linearGradient>
-          <linearGradient id="revDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2f3540"/>
-            <stop offset="100%" stop-color="#0b0d12"/>
+          <linearGradient id="metalGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#c9d0dc"/>
+            <stop offset="55%" stop-color="#484f5c"/>
+            <stop offset="100%" stop-color="#0d1016"/>
           </linearGradient>
-          <linearGradient id="revGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d8b96f"/>
-            <stop offset="100%" stop-color="#5d4c26"/>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e5c985"/>
+            <stop offset="50%" stop-color="#9a7d3d"/>
+            <stop offset="100%" stop-color="#2e2410"/>
           </linearGradient>
+          <radialGradient id="coinGlow" cx="65%" cy="55%" r="60%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
         </defs>
-        <g transform="translate(278,10) rotate(26)">
-          <ellipse cx="0" cy="0" rx="48" ry="64" fill="url(#revSilver)"/>
-          <ellipse cx="-7" cy="0" rx="40" ry="55" fill="url(#revDark)"/>
+        <rect width="360" height="210" fill="url(#coinGlow)"/>
+        <!-- Pila di monete stilizzata con profondità -->
+        <g transform="translate(305, 18) rotate(28)">
+          <ellipse cx="0" cy="0" rx="54" ry="74" fill="url(#metalGrad2)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <ellipse cx="-9" cy="0" rx="45" ry="63" fill="#131720"/>
         </g>
-        <g transform="translate(244,58) rotate(26)">
-          <ellipse cx="0" cy="0" rx="49" ry="65" fill="url(#revGold)"/>
-          <ellipse cx="-7" cy="0" rx="41" ry="56" fill="url(#revDark)"/>
+        <g transform="translate(274, 62) rotate(28)">
+          <ellipse cx="0" cy="0" rx="56" ry="76" fill="url(#metalGrad1)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <ellipse cx="-9" cy="0" rx="47" ry="65" fill="#10141c"/>
         </g>
-        <g transform="translate(212,106) rotate(26)">
-          <ellipse cx="0" cy="0" rx="48" ry="64" fill="url(#revSilver)"/>
-          <ellipse cx="-7" cy="0" rx="40" ry="55" fill="url(#revDark)"/>
+        <g transform="translate(245, 108) rotate(28)">
+          <ellipse cx="0" cy="0" rx="56" ry="76" fill="url(#goldGrad)" stroke="rgba(255,230,170,0.35)" stroke-width="1.5"/>
+          <ellipse cx="-9" cy="0" rx="47" ry="65" fill="#12151d"/>
         </g>
-        <g transform="translate(226,144) rotate(24)">
-          <ellipse cx="0" cy="0" rx="52" ry="68" fill="url(#revGold)"/>
-          <ellipse cx="-6" cy="0" rx="44" ry="59" fill="url(#revSilver)"/>
-          <ellipse cx="-10" cy="0" rx="38" ry="53" fill="#13161c"/>
-          <path d="M-16,-22 H11 C22,-22 28,-14 28,-5 C28,3 22,9 13,11 L29,29 H15 L2,12 H-4 V29 H-16 Z M-4,-13 V1 H9 C13,1 16,-1 16,-5 C16,-10 13,-13 9,-13 Z" fill="#e5eaf2"/>
+        <g transform="translate(222, 152) rotate(26)">
+          <ellipse cx="0" cy="0" rx="58" ry="78" fill="url(#metalGrad1)" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+          <ellipse cx="-10" cy="0" rx="48" ry="66" fill="#0d1016"/>
+          <path d="M-20,-28 H12 C26,-28 34,-19 34,-7 C34,5 26,12 15,15 L36,38 H18 L2,17 H-6 V38 H-20 Z M-6,-16 V3 H11 C16,3 20,-1 20,-7 C20,-13 16,-16 11,-16 Z" fill="url(#metalGrad1)" opacity="0.92"/>
         </g>
       </svg>
     </section>
