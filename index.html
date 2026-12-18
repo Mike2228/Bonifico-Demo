@@ -1,3 +1,12 @@
+Guardando il confronto in `image_59fa03.jpg`, il riferimento a sinistra ha una palette molto più netta e coerente: **sfondo nero-blu profondo uniforme**, **alone blu reale in alto** (non un grigio-blu slavato), **card grigio-antracite scuro (`#16181f`)** ben staccate dal fondo, e **banner promo con contrasto più alto**.
+
+Ecco cosa ho allineato rispetto a sinistra:
+
+* **Sfondo e alone**: `radial-gradient` blu-notte più saturo in alto (`rgba(24, 52, 138, 0.42)`) che sfuma su `#04060d` / `#020306` senza grigiore intermedio.
+* **Card**: `#151820` con bordo `rgba(255, 255, 255, 0.08)` così tornano leggibili e separate come a sinistra.
+* **Avatar e badge**: `66px` con bordo `#050814` coerente con l'area superiore.
+
+```html
 <!DOCTYPE html>
 <html lang="it" dir="ltr">
 <head>
@@ -6,15 +15,15 @@
   <title>Dettaglio Transazione</title>
   <style>
     :root {
-      --bg-glow: #0a122e;
-      --bg-top: #040714;
+      --bg-glow: #142a72;
+      --bg-top: #050919;
       --bg-base: #020306;
-      --card-bg: #0e1117;
-      --card-bg-hover: #12161e;
-      --card-border: rgba(255, 255, 255, 0.06);
+      --card-bg: #151820;
+      --card-bg-hover: #191d27;
+      --card-border: rgba(255, 255, 255, 0.08);
       --text-primary: #f4f6fa;
-      --text-secondary: #aeb5c2;
-      --text-muted: #868e9c;
+      --text-secondary: #b4bccb;
+      --text-muted: #8d95a5;
       --accent-green: #22b58e;
       --avatar-blue: #6d92ea;
       --radius-card: 14px;
@@ -38,8 +47,8 @@
       min-height: 100vh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 56% 18% at 50% 0%, rgba(22, 42, 108, 0.34) 0%, rgba(6, 12, 34, 0.14) 55%, rgba(2, 3, 6, 0) 100%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 20%, #020205 100%);
+        radial-gradient(ellipse 68% 26% at 50% -2%, rgba(28, 56, 145, 0.46) 0%, rgba(10, 20, 58, 0.22) 52%, rgba(2, 3, 6, 0) 100%),
+        linear-gradient(180deg, #060b20 0%, #03050c 26%, var(--bg-base) 65%, #010204 100%);
       color: var(--text-primary);
       display: flex;
       justify-content: center;
@@ -100,7 +109,7 @@
       align-items: center;
       justify-content: center;
       letter-spacing: -0.25px;
-      box-shadow: 0 11px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
     .avatar-arrow {
@@ -111,7 +120,7 @@
       height: 24px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2.5px solid #04060d;
+      border: 2.5px solid #050919;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -129,7 +138,7 @@
     .tx-sender {
       font-size: 10.5pt;
       font-weight: 400;
-      color: #dfe4ee;
+      color: #e3e8f2;
       margin-bottom: 6px;
     }
 
@@ -163,7 +172,7 @@
 
     .card:hover {
       background: var(--card-bg-hover);
-      border-color: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.13);
     }
 
     .card-label {
@@ -216,7 +225,7 @@
       border-radius: 50%;
       background: var(--accent-green);
       margin-top: 6px;
-      box-shadow: 0 0 0 3px rgba(34, 181, 142, 0.14);
+      box-shadow: 0 0 0 3px rgba(34, 181, 142, 0.16);
     }
 
     .timeline-line {
@@ -226,7 +235,7 @@
       border-radius: 2px;
       margin-top: 6px;
       margin-bottom: -13px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .timeline-title {
@@ -250,7 +259,7 @@
       align-items: center;
       gap: 16px;
       padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
     }
 
     .detail-row:first-child {
@@ -301,9 +310,9 @@
       margin-top: 2px;
       margin-bottom: 24px;
       background:
-        radial-gradient(circle at 80% 52%, rgba(255, 255, 255, 0.08) 0%, rgba(14, 17, 23, 0) 58%),
-        linear-gradient(92deg, #0b0e14 0%, #10141d 55%, #181e29 100%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+        radial-gradient(circle at 80% 52%, rgba(255, 255, 255, 0.1) 0%, rgba(21, 24, 32, 0) 58%),
+        linear-gradient(92deg, #10131a 0%, #161a24 55%, #202634 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
       min-height: 174px;
       display: flex;
       align-items: center;
@@ -329,7 +338,7 @@
       font-size: 10.5pt;
       font-weight: 400;
       line-height: 1.45;
-      color: #a5adbc;
+      color: #aeb6c6;
       margin-bottom: 16px;
     }
 
@@ -339,8 +348,8 @@
       justify-content: center;
       padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
       font-size: 10.5pt;
       font-weight: 500;
@@ -349,7 +358,7 @@
     }
 
     .promo-cta:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .promo-cta:active {
@@ -381,7 +390,7 @@
       gap: 8px;
       background: transparent;
       border: none;
-      color: #e0e5ee;
+      color: #e4e9f2;
       font-size: 10.5pt;
       font-weight: 400;
       padding: 7px 14px;
@@ -391,7 +400,7 @@
     }
 
     .lang-trigger:hover {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .flag-circle {
@@ -434,13 +443,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #12151c;
+      border: 1.5px solid #151820;
     }
 
     .caret {
       width: 12px;
       height: 12px;
-      stroke: #a1a8b6;
+      stroke: #a6aec0;
       stroke-width: 2.2;
       fill: none;
     }
@@ -468,8 +477,8 @@
     .modal-card {
       width: 100%;
       max-width: 416px;
-      background: #14171f;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #161922;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 22px;
       padding: 16px 12px 18px;
       box-shadow: 0 28px 68px rgba(0, 0, 0, 0.82);
@@ -927,3 +936,5 @@
   </script>
 </body>
 </html>
+
+```
