@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Transfer status</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dettaglio Transazione</title>
   <style>
+    :root {
+      --bg-top: #090e24;
+      --bg-base: #05060a;
+      --card-bg: #0e1017;
+      --card-border: rgba(255, 255, 255, 0.06);
+      --text-primary: #f4f6fa;
+      --text-secondary: #98a0ae;
+      --text-muted: #767d8b;
+      --accent-green: #22b58e;
+      --avatar-blue: #6f96ef;
+      --radius-card: 14px;
+      --radius-banner: 16px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,127 +27,155 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
-      background-color: #05060a;
-      background-image:
-        radial-gradient(ellipse 72% 30% at 50% 0%, rgba(28, 44, 112, 0.42) 0%, rgba(10, 15, 36, 0.14) 55%, rgba(5, 6, 10, 0) 100%),
-        linear-gradient(180deg, #070a16 0%, #05060a 28%, #040508 100%);
-      color: #f3f5f8;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 36px 20px 64px;
-      -webkit-font-smoothing: antialiased;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .container {
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 76% 32% at 50% 0%, rgba(34, 56, 136, 0.45) 0%, rgba(12, 18, 44, 0.16) 55%, rgba(5, 6, 10, 0) 100%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 30%, #030407 100%);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      padding: 36px 18px 64px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .page-shell {
       width: 100%;
-      max-width: 720px;
+      max-width: 700px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      animation: pageEnter 0.45s var(--ease-smooth) both;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Header */
-    .header {
+    .tx-header {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
-    .avatar-wrapper {
+    .avatar-wrap {
       position: relative;
       width: 46px;
       height: 46px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .avatar {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background-color: #6f97f0;
+      background: var(--avatar-blue);
       color: #ffffff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.2px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .arrow-badge {
+    .avatar-arrow {
       position: absolute;
+      right: -2px;
       bottom: -2px;
-      right: -3px;
       width: 16px;
       height: 16px;
-      background-color: #ffffff;
       border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #080d20;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #060914;
     }
 
-    .arrow-badge svg {
+    .avatar-arrow svg {
       width: 9px;
       height: 9px;
-      stroke: #070912;
+      stroke: #080b12;
       stroke-width: 2.8;
       fill: none;
     }
 
-    .subtitle {
-      font-size: 13px;
-      color: #cfd4de;
-      margin-bottom: 8px;
+    .tx-sender {
+      font-size: 12.5px;
+      color: #d6dbe5;
+      margin-bottom: 6px;
       font-weight: 400;
     }
 
-    .amount {
+    .tx-amount {
       font-size: 46px;
       font-weight: 700;
-      letter-spacing: -1.4px;
-      line-height: 1.08;
+      letter-spacing: -1.3px;
+      line-height: 1.06;
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .status-date {
-      font-size: 12.5px;
-      color: #8f96a3;
+    .tx-status {
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
     /* Cards */
     .card {
       width: 100%;
-      background-color: #0e1016;
-      border: 1px solid rgba(255, 255, 255, 0.055);
-      border-radius: 14px;
-      padding: 18px 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
       margin-bottom: 12px;
+      transition: border-color 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.11);
     }
 
     .card-label {
-      font-size: 12px;
-      color: #8b919e;
-      margin-bottom: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
     .card-value {
-      font-size: 14px;
-      color: #eef1f6;
+      font-size: 13.5px;
+      color: var(--text-primary);
       font-weight: 400;
     }
 
     /* Timeline */
-    .timeline-title {
-      font-size: 12px;
-      color: #8b919e;
-      margin-bottom: 16px;
+    .timeline-head {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
     }
 
     .timeline {
@@ -140,208 +183,234 @@
       flex-direction: column;
     }
 
-    .timeline-item {
+    .timeline-row {
       display: flex;
-      position: relative;
-      padding-bottom: 18px;
+      padding-bottom: 17px;
     }
 
-    .timeline-item:last-child {
+    .timeline-row:last-child {
       padding-bottom: 0;
     }
 
-    .timeline-marker {
+    .timeline-rail {
+      width: 12px;
+      margin-inline-end: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-right: 14px;
-      width: 10px;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: #21b28b;
-      margin-top: 5px;
       flex-shrink: 0;
     }
 
-    .line {
-      width: 2px;
-      background-color: #21b28b;
-      flex-grow: 1;
-      border-radius: 1px;
+    .timeline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
       margin-top: 5px;
-      margin-bottom: -13px;
     }
 
-    .step-title {
+    .timeline-line {
+      width: 2px;
+      flex: 1;
+      background: var(--accent-green);
+      border-radius: 2px;
+      margin-top: 5px;
+      margin-bottom: -12px;
+      opacity: 0.92;
+    }
+
+    .timeline-title {
       font-size: 13px;
       font-weight: 500;
-      color: #eef1f6;
-      margin-bottom: 3px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
     }
 
-    .step-desc,
-    .step-desc-long {
-      font-size: 12px;
-      color: #8b919e;
-      line-height: 1.48;
+    .timeline-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
-    /* Beneficiary details */
-    .details-row {
+    /* Details table */
+    .detail-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 11px 0;
+      padding: 10px 0;
     }
 
-    .details-label {
-      font-size: 12.5px;
-      color: #8b919e;
+    .detail-row:first-child {
+      padding-top: 2px;
+    }
+
+    .detail-row:last-child {
+      padding-bottom: 2px;
+    }
+
+    .detail-key {
+      font-size: 12px;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
-    .details-value {
-      font-size: 12.5px;
-      color: #eef1f6;
-      text-align: right;
+    .detail-val {
+      font-size: 12px;
+      color: var(--text-primary);
+      text-align: end;
+      font-variant-numeric: tabular-nums;
       word-break: break-word;
     }
 
-    .bank-wrapper {
+    .bank-inline {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
-    .bank-logo {
-      width: 15px;
-      height: 15px;
+    .bank-svg {
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
+      display: block;
     }
 
     /* Promo banner */
-    .promo-banner {
+    .promo {
       position: relative;
       width: 100%;
-      border-radius: 16px;
+      border-radius: var(--radius-banner);
       overflow: hidden;
       margin-top: 2px;
-      margin-bottom: 24px;
-      background: linear-gradient(90deg, #0d1016 0%, #11151d 54%, #1a1f29 100%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 22px;
+      background: linear-gradient(95deg, #0d1017 0%, #121620 55%, #191f2a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.065);
       min-height: 168px;
       display: flex;
       align-items: center;
     }
 
-    .promo-content {
+    .promo-body {
       position: relative;
       z-index: 2;
       width: 58%;
-      padding: 24px 16px 24px 26px;
+      padding: 22px 14px 22px 24px;
     }
 
     .promo-title {
       font-size: 20px;
-      line-height: 1.2;
       font-weight: 600;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.35px;
+      line-height: 1.2;
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
-    .promo-desc {
-      font-size: 12px;
+    .promo-sub {
+      font-size: 11.5px;
       line-height: 1.45;
-      color: #9ba2b0;
+      color: #9ba3b2;
       margin-bottom: 14px;
     }
 
-    .promo-link {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #e6ebf2;
-      text-decoration: none;
+    .promo-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 7px 14px;
       border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
     }
 
-    .promo-link:hover {
-      background-color: rgba(255, 255, 255, 0.18);
+    .promo-cta:hover {
+      background: rgba(255, 255, 255, 0.19);
     }
 
-    .promo-coins {
+    .promo-cta:active {
+      transform: scale(0.97);
+    }
+
+    .promo-art {
       position: absolute;
       top: 0;
-      right: 0;
+      inset-inline-end: 0;
       width: 48%;
       height: 100%;
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Language trigger */
-    .lang-btn {
+    /* Footer language selector */
+    .lang-trigger {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       background: transparent;
       border: none;
-      color: #d7dce6;
+      color: #d9dfe9;
       font-size: 12.5px;
       font-weight: 500;
-      cursor: pointer;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-smooth);
     }
 
-    .lang-btn:hover {
-      background-color: rgba(255, 255, 255, 0.06);
+    .lang-trigger:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .flag-wrap {
+    .flag-circle {
       position: relative;
       width: 18px;
       height: 18px;
       border-radius: 50%;
       flex-shrink: 0;
+      overflow: visible;
     }
 
-    .flag-img {
+    .flag-circle img,
+    .flag-circle .flag-fallback {
       width: 18px;
       height: 18px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #222836;
+      color: #e6ebf2;
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
     }
 
-    .check-badge {
+    .flag-check {
       position: absolute;
-      right: -3px;
+      inset-inline-end: -3px;
       bottom: -3px;
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background-color: #ffffff;
+      background: #ffffff;
       color: #0b0d12;
+      font-size: 8px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 8px;
-      font-weight: 700;
       border: 1.5px solid #12141a;
     }
 
-    .chevron {
+    .caret {
       width: 12px;
       height: 12px;
       stroke: #9ca3b0;
@@ -349,8 +418,8 @@
       fill: none;
     }
 
-    /* Language modal */
-    .lang-modal-backdrop {
+    /* Language Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
@@ -359,41 +428,49 @@
       justify-content: center;
       align-items: flex-start;
       padding: 20px 16px;
-      z-index: 999;
-      overflow-y: auto;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.2s var(--ease-smooth);
     }
 
-    .lang-modal-backdrop.open {
+    .modal-backdrop.open {
       display: flex;
+      opacity: 1;
     }
 
-    .lang-modal {
+    .modal-card {
       width: 100%;
-      max-width: 420px;
-      background-color: #111216;
+      max-width: 410px;
+      background: #111318;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
-      padding: 18px 14px 20px;
+      border-radius: 22px;
+      padding: 16px 12px 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      transform: translateY(10px);
+      transition: transform 0.24s var(--ease-smooth);
     }
 
-    .lang-modal-header {
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-header {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
-      min-height: 36px;
+      min-height: 34px;
+      margin-bottom: 12px;
     }
 
-    .lang-close {
+    .modal-close {
       position: absolute;
-      left: 0;
-      width: 34px;
-      height: 34px;
+      inset-inline-start: 2px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
-      background-color: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       font-size: 18px;
       cursor: pointer;
@@ -402,118 +479,120 @@
       justify-content: center;
     }
 
-    .lang-modal-title {
-      font-size: 17px;
+    .modal-title {
+      font-size: 16px;
       font-weight: 600;
       color: #ffffff;
     }
 
-    .lang-list {
+    .modal-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       max-height: 72vh;
       overflow-y: auto;
+      padding-inline-end: 2px;
     }
 
-    .lang-item {
+    .modal-option {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: transparent;
       border: none;
-      color: #f3f5f8;
-      font-size: 15px;
+      color: #f2f5f9;
+      font-size: 14.5px;
       font-weight: 500;
-      padding: 12px 14px;
+      padding: 11px 12px;
       border-radius: 14px;
       cursor: pointer;
-      text-align: left;
+      text-align: start;
     }
 
-    .lang-item:hover {
-      background-color: rgba(255, 255, 255, 0.05);
+    .modal-option:hover,
+    .modal-option:focus-visible {
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
     }
 
-    .lang-item.active {
-      background-color: rgba(255, 255, 255, 0.09);
+    .modal-option.active {
+      background: rgba(255, 255, 255, 0.1);
     }
 
     @media (max-width: 600px) {
-      .amount {
+      .tx-amount {
         font-size: 42px;
       }
-      .promo-content {
+      .promo-body {
         width: 68%;
-        padding: 20px 12px 20px 18px;
+        padding: 18px 10px 18px 18px;
       }
       .promo-title {
         font-size: 18px;
       }
-      .promo-coins {
-        width: 150px;
-        right: -28px;
+      .promo-art {
+        width: 145px;
+        inset-inline-end: -28px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="avatar-wrapper">
-        <div class="avatar">BM</div>
-        <div class="arrow-badge">
+  <main class="page-shell">
+    <header class="tx-header">
+      <div class="avatar-wrap">
+        <div class="avatar" id="i18n-avatar">BM</div>
+        <div class="avatar-arrow">
           <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </div>
       </div>
-
-      <div class="subtitle" id="t-subtitle">Sent by Bianca M</div>
-      <div class="amount">420 €</div>
-      <div class="status-date" id="t-status-date">Completed · 11 Dec, 15:04</div>
+      <div class="tx-sender" id="i18n-sender">Inviato da Bianca M</div>
+      <div class="tx-amount" id="i18n-amount">420 €</div>
+      <div class="tx-status" id="i18n-status">Transazione completata · 11 dic, 15:04</div>
     </header>
 
     <section class="card">
-      <div class="card-label" id="t-reason-label">Reference</div>
-      <div class="card-value">Clothes</div>
+      <div class="card-label" id="i18n-reason-label">Causale</div>
+      <div class="card-value" id="i18n-reason-value">Clothes</div>
     </section>
 
     <section class="card">
-      <div class="timeline-title" id="t-timeline-title">Transfer completed</div>
+      <div class="timeline-head" id="i18n-timeline-title">Bonifico completato</div>
       <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <div class="dot"></div>
-            <div class="line"></div>
+        <div class="timeline-row">
+          <div class="timeline-rail">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
           </div>
           <div>
-            <div class="step-title" id="t-step1-title">Verified by Revolut</div>
-            <div class="step-desc" id="t-step1-date">11 Dec, 15:04</div>
+            <div class="timeline-title" id="i18n-step1-title">Verificato da Revolut</div>
+            <div class="timeline-desc" id="i18n-step1-date">11 dic, 15:04</div>
           </div>
         </div>
 
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <div class="dot"></div>
-            <div class="line"></div>
+        <div class="timeline-row">
+          <div class="timeline-rail">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
           </div>
           <div>
-            <div class="step-title" id="t-step2-title">Sent to recipient's bank</div>
-            <div class="step-desc" id="t-step2-date">11 Dec, 15:04</div>
+            <div class="timeline-title" id="i18n-step2-title">Inviato alla banca del destinatario</div>
+            <div class="timeline-desc" id="i18n-step2-date">11 dic, 15:04</div>
           </div>
         </div>
 
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <div class="dot"></div>
+        <div class="timeline-row">
+          <div class="timeline-rail">
+            <div class="timeline-dot"></div>
           </div>
           <div>
-            <div class="step-title" id="t-step3-title">Received by recipient's bank</div>
-            <div class="step-desc-long" id="t-step3-desc">
-              11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank. Some banks may take longer to credit the beneficiary account. Contact the beneficiary's bank if you have questions.
+            <div class="timeline-title" id="i18n-step3-title">Ricevuto dalla banca del destinatario</div>
+            <div class="timeline-desc" id="i18n-step3-desc">
+              11 dic, 15:04 · Il bonifico è stato completato da Revolut e i fondi sono presso la banca del beneficiario. Alcune banche potrebbero impiegare più tempo per accreditare i fondi sul conto del beneficiario. Contatta la banca del beneficiario in caso di domande.
             </div>
           </div>
         </div>
@@ -521,139 +600,121 @@
     </section>
 
     <section class="card">
-      <div class="details-row">
-        <div class="details-label" id="t-beneficiary-label">Beneficiary name</div>
-        <div class="details-value">Xuzhou Meiwutong Trading Co Ltd</div>
+      <div class="detail-row">
+        <div class="detail-key" id="i18n-ben-name">Nome del beneficiario</div>
+        <div class="detail-val" id="i18n-ben-value">Xuzhou Meiwutong Trading Co Ltd</div>
       </div>
-      <div class="details-row">
-        <div class="details-label" id="t-bank-label">Beneficiary bank</div>
-        <div class="details-value">
-          <div class="bank-wrapper">
-            <svg class="bank-logo" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="3.5" r="1.5" fill="#ffffff" opacity="0.6"/>
-              <circle cx="18" cy="6" r="1.5" fill="#ffffff" opacity="0.7"/>
-              <circle cx="20.5" cy="12" r="1.5" fill="#ffffff"/>
-              <circle cx="18" cy="18" r="1.5" fill="#ffffff" opacity="0.7"/>
-              <circle cx="12" cy="20.5" r="1.5" fill="#ffffff" opacity="0.6"/>
-              <circle cx="6" cy="18" r="1.5" fill="#ffffff" opacity="0.5"/>
-              <circle cx="3.5" cy="12" r="1.5" fill="#ffffff" opacity="0.4"/>
-              <circle cx="6" cy="6" r="1.5" fill="#ffffff" opacity="0.5"/>
-              <circle cx="12" cy="12" r="2.5" fill="#ffffff"/>
+      <div class="detail-row">
+        <div class="detail-key" id="i18n-ben-bank">Banca del beneficiario</div>
+        <div class="detail-val">
+          <span class="bank-inline">
+            <svg class="bank-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="6" fill="#ffffff"/>
+              <g stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+                <line x1="16" y1="2.5" x2="16" y2="7.5"/>
+                <line x1="16" y1="24.5" x2="16" y2="29.5"/>
+                <line x1="2.5" y1="16" x2="7.5" y2="16"/>
+                <line x1="24.5" y1="16" x2="29.5" y2="16"/>
+                <line x1="6.45" y1="6.45" x2="10.0" y2="10.0"/>
+                <line x1="22.0" y1="22.0" x2="25.55" y2="25.55"/>
+                <line x1="25.55" y1="6.45" x2="22.0" y2="10.0"/>
+                <line x1="10.0" y1="22.0" x2="6.45" y2="25.55"/>
+                <line x1="10.8" y1="3.6" x2="12.6" y2="8.2"/>
+                <line x1="19.4" y1="23.8" x2="21.2" y2="28.4"/>
+                <line x1="3.6" y1="21.2" x2="8.2" y2="19.4"/>
+                <line x1="23.8" y1="12.6" x2="28.4" y2="10.8"/>
+                <line x1="21.2" y1="3.6" x2="19.4" y2="8.2"/>
+                <line x1="12.6" y1="23.8" x2="10.8" y2="28.4"/>
+                <line x1="3.6" y1="10.8" x2="8.2" y2="12.6"/>
+                <line x1="23.8" y1="19.4" x2="28.4" y2="21.2"/>
+              </g>
             </svg>
-            <span>Banking Circle S.A.</span>
-          </div>
+            <span id="i18n-bank-brand">Banking Circle</span>
+          </span>
         </div>
       </div>
-      <div class="details-row">
-        <div class="details-label">IBAN</div>
-        <div class="details-value">DE47 2022 0800 0048 6621 87</div>
+      <div class="detail-row">
+        <div class="detail-key">IBAN</div>
+        <div class="detail-val" id="i18n-iban-value">DE42 2022 XXXX XXXX XX46 61</div>
       </div>
-      <div class="details-row">
-        <div class="details-label">BIC/SWIFT</div>
-        <div class="details-value">SXPYDEHH</div>
+      <div class="detail-row">
+        <div class="detail-key">BIC/SWIFT</div>
+        <div class="detail-val" id="i18n-bic-value">SXPYDEHH</div>
       </div>
     </section>
 
-    <section class="promo-banner" aria-label="Open a Revolut account">
-      <div class="promo-content">
-        <h2 class="promo-title" id="t-promo-title">Open a Revolut account</h2>
-        <p class="promo-desc" id="t-promo-desc">
-          Home or away, local or global — move freely between countries and currencies.<br>
-          Sign up for free, in a flash
+    <section class="promo" aria-label="Revolut">
+      <div class="promo-body">
+        <h2 class="promo-title" id="i18n-promo-title">Apri un conto Revolut</h2>
+        <p class="promo-sub" id="i18n-promo-sub">
+          A casa o all'estero, a livello locale o globale: muoviti liberamente tra paesi e valute.<br />
+          Registrati gratuitamente in un attimo
         </p>
-        <a class="promo-link" id="t-app-btn" href="https://www.revolut.com/gettheapp/" target="_blank" rel="noopener noreferrer">
-          Get the app
+        <a class="promo-cta" id="i18n-promo-btn" href="https://www.revolut.com/gettheapp/" target="_blank" rel="noopener noreferrer">
+          Scarica l'app
         </a>
       </div>
 
-      <svg class="promo-coins" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
+      <svg class="promo-art" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
         <defs>
-          <linearGradient id="coinRim" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e5e9f0"/>
-            <stop offset="50%" stop-color="#7c8391"/>
-            <stop offset="100%" stop-color="#22262f"/>
+          <linearGradient id="revSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e7ecf4"/>
+            <stop offset="52%" stop-color="#7f8694"/>
+            <stop offset="100%" stop-color="#222731"/>
           </linearGradient>
-          <linearGradient id="coinFace" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2e333d"/>
+          <linearGradient id="revDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2f3540"/>
             <stop offset="100%" stop-color="#0b0d12"/>
           </linearGradient>
-          <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d8b970"/>
+          <linearGradient id="revGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d8b96f"/>
             <stop offset="100%" stop-color="#5d4c26"/>
           </linearGradient>
         </defs>
         <g transform="translate(278,10) rotate(26)">
-          <ellipse cx="0" cy="0" rx="48" ry="64" fill="url(#coinRim)"/>
-          <ellipse cx="-7" cy="0" rx="40" ry="55" fill="url(#coinFace)"/>
+          <ellipse cx="0" cy="0" rx="48" ry="64" fill="url(#revSilver)"/>
+          <ellipse cx="-7" cy="0" rx="40" ry="55" fill="url(#revDark)"/>
         </g>
         <g transform="translate(244,58) rotate(26)">
-          <ellipse cx="0" cy="0" rx="49" ry="65" fill="url(#goldEdge)"/>
-          <ellipse cx="-7" cy="0" rx="41" ry="56" fill="url(#coinFace)"/>
+          <ellipse cx="0" cy="0" rx="49" ry="65" fill="url(#revGold)"/>
+          <ellipse cx="-7" cy="0" rx="41" ry="56" fill="url(#revDark)"/>
         </g>
         <g transform="translate(212,106) rotate(26)">
-          <ellipse cx="0" cy="0" rx="48" ry="64" fill="url(#coinRim)"/>
-          <ellipse cx="-7" cy="0" rx="40" ry="55" fill="url(#coinFace)"/>
+          <ellipse cx="0" cy="0" rx="48" ry="64" fill="url(#revSilver)"/>
+          <ellipse cx="-7" cy="0" rx="40" ry="55" fill="url(#revDark)"/>
         </g>
         <g transform="translate(226,144) rotate(24)">
-          <ellipse cx="0" cy="0" rx="52" ry="68" fill="url(#goldEdge)"/>
-          <ellipse cx="-6" cy="0" rx="44" ry="59" fill="url(#coinRim)"/>
+          <ellipse cx="0" cy="0" rx="52" ry="68" fill="url(#revGold)"/>
+          <ellipse cx="-6" cy="0" rx="44" ry="59" fill="url(#revSilver)"/>
           <ellipse cx="-10" cy="0" rx="38" ry="53" fill="#13161c"/>
-          <path d="M-16,-22 H11 C22,-22 28,-14 28,-5 C28,3 22,9 13,11 L29,29 H15 L2,12 H-4 V29 H-16 Z M-4,-13 V1 H9 C13,1 16,-1 16,-5 C16,-10 13,-13 9,-13 Z" fill="#e2e7ef"/>
+          <path d="M-16,-22 H11 C22,-22 28,-14 28,-5 C28,3 22,9 13,11 L29,29 H15 L2,12 H-4 V29 H-16 Z M-4,-13 V1 H9 C13,1 16,-1 16,-5 C16,-10 13,-13 9,-13 Z" fill="#e5eaf2"/>
         </g>
       </svg>
     </section>
 
-    <button class="lang-btn" id="langOpenBtn" type="button">
-      <span class="flag-wrap">
-        <img class="flag-img" id="activeFlagImg" alt="">
-      </span>
-      <span id="activeLangName">English</span>
-      <svg class="chevron" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+    <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+      <span class="flag-circle" id="activeFlagWrap"></span>
+      <span id="activeLangText">Italiano</span>
+      <svg class="caret" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 12 15 18 9"></polyline>
       </svg>
     </button>
-  </div>
+  </main>
 
-  <div class="lang-modal-backdrop" id="langModal" aria-hidden="true">
-    <div class="lang-modal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
-      <div class="lang-modal-header">
-        <button class="lang-close" id="langCloseBtn" type="button" aria-label="Close">×</button>
-        <div class="lang-modal-title" id="langModalTitle">Language</div>
+  <div class="modal-backdrop" id="langModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+        <div class="modal-title" id="modalTitle">Lingua</div>
       </div>
-      <div class="lang-list" id="langList"></div>
+      <div class="modal-list" id="modalList"></div>
     </div>
   </div>
 
   <script>
-    const TRANSLATIONS = {
-      bg: { modalTitle: "Език", subtitle: "Изпратено от Bianca M", statusDate: "Завършено · 11 дек, 15:04", reasonLabel: "Основание", timelineTitle: "Преводът е завършен", step1Title: "Проверено от Revolut", step1Date: "11 дек, 15:04", step2Title: "Изпратено до банката на получателя", step2Date: "11 дек, 15:04", step3Title: "Получено от банката на получателя", step3Desc: "11 дек, 15:04 · Преводът беше завършен от Revolut и средствата са в банката на бенефициента.", beneficiaryLabel: "Име на бенефициента", bankLabel: "Банка на бенефициента", promoTitle: "Отворете сметка в Revolut", promoDesc: "У дома или в чужбина, локално или глобално — движете се свободно.\nРегистрирайте се безплатно за миг", appBtn: "Изтеглете приложението" },
-      cs: { modalTitle: "Jazyk", subtitle: "Odeslal(a) Bianca M", statusDate: "Dokončeno · 11. pro, 15:04", reasonLabel: "Účel", timelineTitle: "Převod dokončen", step1Title: "Ověřeno společností Revolut", step1Date: "11. pro, 15:04", step2Title: "Odesláno do banky příjemce", step2Date: "11. pro, 15:04", step3Title: "Přijato bankou příjemce", step3Desc: "11. pro, 15:04 · Revolut převod dokončil a prostředky jsou v bance příjemce.", beneficiaryLabel: "Jméno příjemce", bankLabel: "Banka příjemce", promoTitle: "Otevřete si účet Revolut", promoDesc: "Doma i v zahraničí, lokálně i globálně — pohybujte se volně.\nZaregistrujte se zdarma během chvilky", appBtn: "Stáhnout aplikaci" },
-      da: { modalTitle: "Sprog", subtitle: "Sendt af Bianca M", statusDate: "Fuldført · 11. dec, 15:04", reasonLabel: "Reference", timelineTitle: "Overførsel fuldført", step1Title: "Bekræftet af Revolut", step1Date: "11. dec, 15:04", step2Title: "Sendt til modtagerens bank", step2Date: "11. dec, 15:04", step3Title: "Modtaget af modtagerens bank", step3Desc: "11. dec, 15:04 · Overførslen blev fuldført af Revolut og midlerne er hos modtagerens bank.", beneficiaryLabel: "Modtagers navn", bankLabel: "Modtagers bank", promoTitle: "Åbn en Revolut-konto", promoDesc: "Hjemme eller i udlandet, lokalt eller globalt — bevæg dig frit.\nTilmeld dig gratis på et øjeblik", appBtn: "Hent appen" },
-      de: { modalTitle: "Sprache", subtitle: "Gesendet von Bianca M", statusDate: "Abgeschlossen · 11. Dez., 15:04", reasonLabel: "Verwendungszweck", timelineTitle: "Überweisung abgeschlossen", step1Title: "Von Revolut geprüft", step1Date: "11. Dez., 15:04", step2Title: "An die Bank des Empfängers gesendet", step2Date: "11. Dez., 15:04", step3Title: "Bei der Bank des Empfängers eingegangen", step3Desc: "11. Dez., 15:04 · Die Überweisung wurde von Revolut abgeschlossen und das Guthaben liegt bei der Bank des Begünstigten.", beneficiaryLabel: "Name des Begünstigten", bankLabel: "Bank des Begünstigten", promoTitle: "Revolut-Konto eröffnen", promoDesc: "Zu Hause oder im Ausland, lokal oder global — frei bewegen.\nIn wenigen Augenblicken kostenlos registrieren", appBtn: "App herunterladen" },
-      el: { modalTitle: "Γλώσσα", subtitle: "Απεστάλη από Bianca M", statusDate: "Ολοκληρώθηκε · 11 Δεκ, 15:04", reasonLabel: "Αιτιολογία", timelineTitle: "Η μεταφορά ολοκληρώθηκε", step1Title: "Επαληθεύτηκε από τη Revolut", step1Date: "11 Δεκ, 15:04", step2Title: "Εστάλη στην τράπεζα του παραλήπτη", step2Date: "11 Δεκ, 15:04", step3Title: "Παρελήφθη από την τράπεζα του παραλήπτη", step3Desc: "11 Δεκ, 15:04 · Η μεταφορά ολοκληρώθηκε από τη Revolut και τα χρήματα βρίσκονται στην τράπεζα του δικαιούχου.", beneficiaryLabel: "Όνομα δικαιούχου", bankLabel: "Τράπεζα δικαιούχου", promoTitle: "Ανοίξτε λογαριασμό Revolut", promoDesc: "Εντός ή εκτός συνόρων, τοπικά ή παγκόσμια — κινηθείτε ελεύθερα.\nΕγγραφείτε δωρεάν σε μια στιγμή", appBtn: "Λήψη της εφαρμογής" },
-      en: { modalTitle: "Language", subtitle: "Sent by Bianca M", statusDate: "Completed · 11 Dec, 15:04", reasonLabel: "Reference", timelineTitle: "Transfer completed", step1Title: "Verified by Revolut", step1Date: "11 Dec, 15:04", step2Title: "Sent to recipient's bank", step2Date: "11 Dec, 15:04", step3Title: "Received by recipient's bank", step3Desc: "11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank. Some banks may take longer to credit the beneficiary account. Contact the beneficiary's bank if you have questions.", beneficiaryLabel: "Beneficiary name", bankLabel: "Beneficiary bank", promoTitle: "Open a Revolut account", promoDesc: "Home or away, local or global — move freely between countries and currencies.\nSign up for free, in a flash", appBtn: "Get the app" },
-      "en-AU": { modalTitle: "Language", subtitle: "Sent by Bianca M", statusDate: "Completed · 11 Dec, 15:04", reasonLabel: "Reference", timelineTitle: "Transfer completed", step1Title: "Verified by Revolut", step1Date: "11 Dec, 15:04", step2Title: "Sent to recipient's bank", step2Date: "11 Dec, 15:04", step3Title: "Received by recipient's bank", step3Desc: "11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank.", beneficiaryLabel: "Beneficiary name", bankLabel: "Beneficiary bank", promoTitle: "Open a Revolut account", promoDesc: "Home or away, local or global — move freely between countries and currencies.\nSign up for free, in a flash", appBtn: "Get the app" },
-      "en-US": { modalTitle: "Language", subtitle: "Sent by Bianca M", statusDate: "Completed · 11 Dec, 15:04", reasonLabel: "Memo", timelineTitle: "Transfer completed", step1Title: "Verified by Revolut", step1Date: "11 Dec, 15:04", step2Title: "Sent to recipient's bank", step2Date: "11 Dec, 15:04", step3Title: "Received by recipient's bank", step3Desc: "11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank.", beneficiaryLabel: "Beneficiary name", bankLabel: "Beneficiary bank", promoTitle: "Open a Revolut account", promoDesc: "Home or away, local or global — move freely between countries and currencies.\nSign up for free, in a flash", appBtn: "Get the app" },
-      es: { modalTitle: "Idioma", subtitle: "Enviado por Bianca M", statusDate: "Completada · 11 dic, 15:04", reasonLabel: "Concepto", timelineTitle: "Transferencia completada", step1Title: "Verificado por Revolut", step1Date: "11 dic, 15:04", step2Title: "Enviado al banco del destinatario", step2Date: "11 dic, 15:04", step3Title: "Recibido por el banco del destinatario", step3Desc: "11 dic, 15:04 · Revolut completó la transferencia y los fondos están en el banco del beneficiario.", beneficiaryLabel: "Nombre del beneficiario", bankLabel: "Banco del beneficiario", promoTitle: "Abre una cuenta Revolut", promoDesc: "En casa o fuera, local o global — muévete libremente.\nRegístrate gratis en un instante", appBtn: "Descarga la app" },
-      fr: { modalTitle: "Langue", subtitle: "Envoyé par Bianca M", statusDate: "Terminé · 11 déc., 15:04", reasonLabel: "Référence", timelineTitle: "Virement terminé", step1Title: "Vérifié par Revolut", step1Date: "11 déc., 15:04", step2Title: "Envoyé à la banque du destinataire", step2Date: "11 déc., 15:04", step3Title: "Reçu par la banque du destinataire", step3Desc: "11 déc., 15:04 · Le virement a été effectué par Revolut et les fonds sont auprès de la banque du bénéficiaire.", beneficiaryLabel: "Nom du bénéficiaire", bankLabel: "Banque du bénéficiaire", promoTitle: "Ouvrez un compte Revolut", promoDesc: "Chez vous ou ailleurs, local ou mondial — circulez librement.\nInscrivez-vous gratuitement en un instant", appBtn: "Télécharger l'app" },
-      hr: { modalTitle: "Jezik", subtitle: "Poslao/poslala Bianca M", statusDate: "Dovršeno · 11. pro, 15:04", reasonLabel: "Opis", timelineTitle: "Prijenos dovršen", step1Title: "Provjerio Revolut", step1Date: "11. pro, 15:04", step2Title: "Poslano banci primatelja", step2Date: "11. pro, 15:04", step3Title: "Zaprimila banka primatelja", step3Desc: "11. pro, 15:04 · Revolut je dovršio prijenos i sredstva su kod banke korisnika.", beneficiaryLabel: "Ime korisnika", bankLabel: "Banka korisnika", promoTitle: "Otvorite Revolut račun", promoDesc: "Kod kuće ili u inozemstvu, lokalno ili globalno — slobodno se krećite.\nRegistrirajte se besplatno u trenu", appBtn: "Preuzmite aplikaciju" },
-      hu: { modalTitle: "Nyelv", subtitle: "Küldte: Bianca M", statusDate: "Befejezve · dec. 11., 15:04", reasonLabel: "Közlemény", timelineTitle: "Átutalás befejezve", step1Title: "A Revolut ellenőrizte", step1Date: "dec. 11., 15:04", step2Title: "Elküldve a címzett bankjának", step2Date: "dec. 11., 15:04", step3Title: "Megérkezett a címzett bankjához", step3Desc: "dec. 11., 15:04 · A Revolut befejezte az átutalást, az összeg a kedvezményezett bankjánál van.", beneficiaryLabel: "Kedvezményezett neve", bankLabel: "Kedvezményezett bankja", promoTitle: "Nyisson Revolut-számlát", promoDesc: "Otthon vagy külföldön, helyben vagy globálisan — mozogjon szabadon.\nRegisztráljon ingyen egy pillanat alatt", appBtn: "Az app letöltése" },
-      it: { modalTitle: "Lingua", subtitle: "Inviato da Bianca M", statusDate: "Completata · 11 dic, 15:04", reasonLabel: "Causale", timelineTitle: "Bonifico completato", step1Title: "Verificato da Revolut", step1Date: "11 dic, 15:04", step2Title: "Inviato alla banca del destinatario", step2Date: "11 dic, 15:04", step3Title: "Ricevuto dalla banca del destinatario", step3Desc: "11 dic, 15:04 · Il bonifico è stato completato da Revolut e i fondi sono presso la banca del beneficiario.", beneficiaryLabel: "Nome del beneficiario", bankLabel: "Banca del beneficiario", promoTitle: "Apri un conto Revolut", promoDesc: "A casa o all'estero, a livello locale o globale — muoviti liberamente.\nRegistrati gratuitamente in un attimo", appBtn: "Scarica l'app" },
-      ja: { modalTitle: "言語", subtitle: "送信元：Bianca M", statusDate: "完了 · 12月11日 15:04", reasonLabel: "摘要", timelineTitle: "送金完了", step1Title: "Revolutで確認済み", step1Date: "12月11日 15:04", step2Title: "受取人の銀行へ送信済み", step2Date: "12月11日 15:04", step3Title: "受取人の銀行で受領済み", step3Desc: "12月11日 15:04 · Revolutでの送金は完了し、資金は受取人銀行にあります。", beneficiaryLabel: "受取人名", bankLabel: "受取人銀行", promoTitle: "Revolut口座を開設", promoDesc: "国内でも海外でも、ローカルでもグローバルでも自由に。\nすぐに無料で登録", appBtn: "アプリを入手" },
-      lt: { modalTitle: "Kalba", subtitle: "Siuntė Bianca M", statusDate: "Baigta · gruodžio 11 d., 15:04", reasonLabel: "Paskirtis", timelineTitle: "Pavedimas baigtas", step1Title: "Patikrino „Revolut“", step1Date: "gruodžio 11 d., 15:04", step2Title: "Išsiųsta gavėjo bankui", step2Date: "gruodžio 11 d., 15:04", step3Title: "Gauta gavėjo banko", step3Desc: "gruodžio 11 d., 15:04 · „Revolut“ pavedimą baigė, lėšos yra gavėjo banke.", beneficiaryLabel: "Gavėjo pavadinimas", bankLabel: "Gavėjo bankas", promoTitle: "Atidarykite „Revolut“ sąskaitą", promoDesc: "Namuose ar užsienyje, vietoje ar pasaulyje — keliaukite laisvai.\nUžsiregistruokite nemokamai akimirksniu", appBtn: "Atsisiųsti programėlę" },
-      lv: { modalTitle: "Valoda", subtitle: "Nosūtīja Bianca M", statusDate: "Pabeigts · 11. dec., 15:04", reasonLabel: "Mērķis", timelineTitle: "Pārskaitījums pabeigts", step1Title: "Pārbaudīja Revolut", step1Date: "11. dec., 15:04", step2Title: "Nosūtīts saņēmēja bankai", step2Date: "11. dec., 15:04", step3Title: "Saņemts saņēmēja bankā", step3Desc: "11. dec., 15:04 · Revolut pārskaitījumu pabeidza, un līdzekļi atrodas saņēmēja bankā.", beneficiaryLabel: "Saņēmēja nosaukums", bankLabel: "Saņēmēja banka", promoTitle: "Atveriet Revolut kontu", promoDesc: "Mājās vai ārvalstīs, lokāli vai globāli — pārvietojieties brīvi.\nReģistrējieties bez maksas acumirklī", appBtn: "Lejupielādēt lietotni" },
-      nb: { modalTitle: "Språk", subtitle: "Sendt av Bianca M", statusDate: "Fullført · 11. des., 15:04", reasonLabel: "Melding", timelineTitle: "Overføring fullført", step1Title: "Bekreftet av Revolut", step1Date: "11. des., 15:04", step2Title: "Sendt til mottakerens bank", step2Date: "11. des., 15:04", step3Title: "Mottatt av mottakerens bank", step3Desc: "11. des., 15:04 · Overføringen ble fullført av Revolut, og midlene er hos mottakerens bank.", beneficiaryLabel: "Mottakers navn", bankLabel: "Mottakers bank", promoTitle: "Åpne en Revolut-konto", promoDesc: "Hjemme eller i utlandet, lokalt eller globalt — beveg deg fritt.\nRegistrer deg gratis på et øyeblikk", appBtn: "Last ned appen" },
-      nl: { modalTitle: "Taal", subtitle: "Verzonden door Bianca M", statusDate: "Voltooid · 11 dec, 15:04", reasonLabel: "Omschrijving", timelineTitle: "Overboeking voltooid", step1Title: "Geverifieerd door Revolut", step1Date: "11 dec, 15:04", step2Title: "Verzonden naar de bank van de ontvanger", step2Date: "11 dec, 15:04", step3Title: "Ontvangen door de bank van de ontvanger", step3Desc: "11 dec, 15:04 · De overboeking is voltooid door Revolut en het geld staat bij de bank van de begunstigde.", beneficiaryLabel: "Naam van begunstigde", bankLabel: "Bank van begunstigde", promoTitle: "Open een Revolut-rekening", promoDesc: "Thuis of in het buitenland, lokaal of wereldwijd — beweeg vrij.\nMeld je in een oogwenk gratis aan", appBtn: "Download de app" },
-      pl: { modalTitle: "Język", subtitle: "Wysłano przez Bianca M", statusDate: "Zakończono · 11 gru, 15:04", reasonLabel: "Tytuł", timelineTitle: "Przelew zakończony", step1Title: "Zweryfikowano przez Revolut", step1Date: "11 gru, 15:04", step2Title: "Wysłano do banku odbiorcy", step2Date: "11 gru, 15:04", step3Title: "Odebrano przez bank odbiorcy", step3Desc: "11 gru, 15:04 · Revolut zakończył przelew, a środki znajdują się w banku beneficjenta.", beneficiaryLabel: "Nazwa beneficjenta", bankLabel: "Bank beneficjenta", promoTitle: "Otwórz konto Revolut", promoDesc: "W kraju i za granicą, lokalnie lub globalnie — poruszaj się swobodnie.\nZarejestruj się za darmo w jednej chwili", appBtn: "Pobierz aplikację" },
-      pt: { modalTitle: "Idioma", subtitle: "Enviado por Bianca M", statusDate: "Concluída · 11 dez, 15:04", reasonLabel: "Referência", timelineTitle: "Transferência concluída", step1Title: "Verificado pela Revolut", step1Date: "11 dez, 15:04", step2Title: "Enviado para o banco do destinatário", step2Date: "11 dez, 15:04", step3Title: "Recebido pelo banco do destinatário", step3Desc: "11 dez, 15:04 · A transferência foi concluída pela Revolut e os fundos estão no banco do beneficiário.", beneficiaryLabel: "Nome do beneficiário", bankLabel: "Banco do beneficiário", promoTitle: "Abra uma conta Revolut", promoDesc: "Em casa ou no estrangeiro, local ou global — mova-se livremente.\nRegiste-se gratuitamente num instante", appBtn: "Obter a aplicação" },
-      "pt-BR": { modalTitle: "Idioma", subtitle: "Enviado por Bianca M", statusDate: "Concluída · 11 dez, 15:04", reasonLabel: "Descrição", timelineTitle: "Transferência concluída", step1Title: "Verificado pela Revolut", step1Date: "11 dez, 15:04", step2Title: "Enviado ao banco do destinatário", step2Date: "11 dez, 15:04", step3Title: "Recebido pelo banco do destinatário", step3Desc: "11 dez, 15:04 · A transferência foi concluída pela Revolut e os recursos estão no banco do beneficiário.", beneficiaryLabel: "Nome do beneficiário", bankLabel: "Banco do beneficiário", promoTitle: "Abra uma conta Revolut", promoDesc: "No Brasil ou no exterior, local ou global — movimente-se livremente.\nCadastre-se gratuitamente em um instante", appBtn: "Baixar o app" },
-      ro: { modalTitle: "Limbă", subtitle: "Trimis de Bianca M", statusDate: "Finalizat · 11 dec., 15:04", reasonLabel: "Detalii", timelineTitle: "Transfer finalizat", step1Title: "Verificat de Revolut", step1Date: "11 dec., 15:04", step2Title: "Trimis către banca destinatarului", step2Date: "11 dec., 15:04", step3Title: "Primit de banca destinatarului", step3Desc: "11 dec., 15:04 · Transferul a fost finalizat de Revolut, iar fondurile se află la banca beneficiarului.", beneficiaryLabel: "Numele beneficiarului", bankLabel: "Banca beneficiarului", promoTitle: "Deschide un cont Revolut", promoDesc: "Acasă sau în străinătate, local sau global — circulă liber.\nÎnscrie-te gratuit într-o clipă", appBtn: "Descarcă aplicația" },
-      ru: { modalTitle: "Язык", subtitle: "Отправлено: Bianca M", statusDate: "Завершено · 11 дек, 15:04", reasonLabel: "Назначение", timelineTitle: "Перевод завершён", step1Title: "Проверено Revolut", step1Date: "11 дек, 15:04", step2Title: "Отправлено в банк получателя", step2Date: "11 дек, 15:04", step3Title: "Получено банком получателя", step3Desc: "11 дек, 15:04 · Revolut завершил перевод, средства находятся в банке бенефициара.", beneficiaryLabel: "Имя бенефициара", bankLabel: "Банк бенефициара", promoTitle: "Откройте счёт Revolut", promoDesc: "Дома или за рубежом, локально или глобально — свободно.\nЗарегистрируйтесь бесплатно за минуту", appBtn: "Скачать приложение" },
-      sk: { modalTitle: "Jazyk", subtitle: "Odoslal(a) Bianca M", statusDate: "Dokončené · 11. dec, 15:04", reasonLabel: "Účel", timelineTitle: "Prevod dokončený", step1Title: "Overené spoločnosťou Revolut", step1Date: "11. dec, 15:04", step2Title: "Odoslané do banky príjemcu", step2Date: "11. dec, 15:04", step3Title: "Prijaté bankou príjemcu", step3Desc: "11. dec, 15:04 · Revolut prevod dokončil a prostriedky sú v banke príjemcu.", beneficiaryLabel: "Meno príjemcu", bankLabel: "Banka príjemcu", promoTitle: "Otvorte si účet Revolut", promoDesc: "Doma aj v zahraničí, lokálne aj globálne — pohybujte sa slobodne.\nZaregistrujte sa zadarmo raz-dva", appBtn: "Stiahnuť aplikáciu" },
-      sv: { modalTitle: "Språk", subtitle: "Skickat av Bianca M", statusDate: "Slutförd · 11 dec, 15:04", reasonLabel: "Referens", timelineTitle: "Överföringen slutförd", step1Title: "Verifierad av Revolut", step1Date: "11 dec, 15:04", step2Title: "Skickad till mottagarens bank", step2Date: "11 dec, 15:04", step3Title: "Mottagen av mottagarens bank", step3Desc: "11 dec, 15:04 · Överföringen slutfördes av Revolut och medlen finns hos mottagarens bank.", beneficiaryLabel: "Mottagarens namn", bankLabel: "Mottagarens bank", promoTitle: "Öppna ett Revolut-konto", promoDesc: "Hemma eller utomlands, lokalt eller globalt — rör dig fritt.\nRegistrera dig kostnadsfritt på ett ögonblick", appBtn: "Skaffa appen" }
-    };
+    const RTL_CODES = new Set(["ar", "fa", "he", "ur"]);
 
-    const LANGUAGES = [
+    const LANGS = [
       { code: "bg", cc: "bg", name: "Български" },
       { code: "cs", cc: "cz", name: "Čeština" },
       { code: "da", cc: "dk", name: "Dansk" },
@@ -681,91 +742,181 @@
       { code: "sv", cc: "se", name: "Svenska" }
     ];
 
-    let currentCode = "en";
+    const I18N = {
+      bg: { modal: "Език", sender: "Изпратено от {sender}", status: "Завършено · 11 дек, 15:04", reason: "Основание", timeline: "Преводът е завършен", s1: "Проверено от Revolut", d1: "11 дек, 15:04", s2: "Изпратено до банката на получателя", d2: "11 дек, 15:04", s3: "Получено от банката на получателя", d3: "11 дек, 15:04 · Преводът е завършен от Revolut и средствата са в банката на бенефициента.", ben: "Име на бенефициента", bank: "Банка на бенефициента", promoTitle: "Отворете сметка в Revolut", promoSub: "У дома или в чужбина, локално или глобално: движете се свободно.\nРегистрирайте се безплатно за миг", cta: "Изтеглете приложението" },
+      cs: { modal: "Jazyk", sender: "Odeslal(a) {sender}", status: "Dokončeno · 11. pro, 15:04", reason: "Účel", timeline: "Převod dokončen", s1: "Ověřeno společností Revolut", d1: "11. pro, 15:04", s2: "Odesláno do banky příjemce", d2: "11. pro, 15:04", s3: "Přijato bankou příjemce", d3: "11. pro, 15:04 · Revolut převod dokončil a prostředky jsou v bance příjemce.", ben: "Jméno příjemce", bank: "Banka příjemce", promoTitle: "Otevřete si účet Revolut", promoSub: "Doma i v zahraničí, lokálně i globálně: pohybujte se volně.\nZaregistrujte se zdarma během chvilky", cta: "Stáhnout aplikaci" },
+      da: { modal: "Sprog", sender: "Sendt af {sender}", status: "Fuldført · 11. dec, 15:04", reason: "Reference", timeline: "Overførsel fuldført", s1: "Bekræftet af Revolut", d1: "11. dec, 15:04", s2: "Sendt til modtagerens bank", d2: "11. dec, 15:04", s3: "Modtaget af modtagerens bank", d3: "11. dec, 15:04 · Overførslen blev fuldført af Revolut og midlerne er hos modtagerens bank.", ben: "Modtagers navn", bank: "Modtagers bank", promoTitle: "Åbn en Revolut-konto", promoSub: "Hjemme eller i udlandet, lokalt eller globalt: bevæg dig frit.\nTilmeld dig gratis på et øjeblik", cta: "Hent appen" },
+      de: { modal: "Sprache", sender: "Gesendet von {sender}", status: "Abgeschlossen · 11. Dez., 15:04", reason: "Verwendungszweck", timeline: "Überweisung abgeschlossen", s1: "Von Revolut geprüft", d1: "11. Dez., 15:04", s2: "An die Bank des Empfängers gesendet", d2: "11. Dez., 15:04", s3: "Bei der Bank des Empfängers eingegangen", d3: "11. Dez., 15:04 · Die Überweisung wurde von Revolut abgeschlossen und das Guthaben liegt bei der Bank des Begünstigten.", ben: "Name des Begünstigten", bank: "Bank des Begünstigten", promoTitle: "Revolut-Konto eröffnen", promoSub: "Zu Hause oder im Ausland, lokal oder global: frei bewegen.\nIn wenigen Augenblicken kostenlos registrieren", cta: "App herunterladen" },
+      el: { modal: "Γλώσσα", sender: "Απεστάλη από {sender}", status: "Ολοκληρώθηκε · 11 Δεκ, 15:04", reason: "Αιτιολογία", timeline: "Η μεταφορά ολοκληρώθηκε", s1: "Επαληθεύτηκε από τη Revolut", d1: "11 Δεκ, 15:04", s2: "Εστάλη στην τράπεζα του παραλήπτη", d2: "11 Δεκ, 15:04", s3: "Παρελήφθη από την τράπεζα του παραλήπτη", d3: "11 Δεκ, 15:04 · Η μεταφορά ολοκληρώθηκε από τη Revolut και τα χρήματα βρίσκονται στην τράπεζα του δικαιούχου.", ben: "Όνομα δικαιούχου", bank: "Τράπεζα δικαιούχου", promoTitle: "Ανοίξτε λογαριασμό Revolut", promoSub: "Εντός ή εκτός συνόρων, τοπικά ή παγκόσμια: κινηθείτε ελεύθερα.\nΕγγραφείτε δωρεάν σε μια στιγμή", cta: "Λήψη της εφαρμογής" },
+      en: { modal: "Language", sender: "Sent by {sender}", status: "Completed · 11 Dec, 15:04", reason: "Reference", timeline: "Transfer completed", s1: "Verified by Revolut", d1: "11 Dec, 15:04", s2: "Sent to recipient's bank", d2: "11 Dec, 15:04", s3: "Received by recipient's bank", d3: "11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank.", ben: "Beneficiary name", bank: "Beneficiary bank", promoTitle: "Open a Revolut account", promoSub: "Home or away, local or global: move freely between countries and currencies.\nSign up for free in a flash", cta: "Get the app" },
+      "en-AU": { modal: "Language", sender: "Sent by {sender}", status: "Completed · 11 Dec, 15:04", reason: "Reference", timeline: "Transfer completed", s1: "Verified by Revolut", d1: "11 Dec, 15:04", s2: "Sent to recipient's bank", d2: "11 Dec, 15:04", s3: "Received by recipient's bank", d3: "11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank.", ben: "Beneficiary name", bank: "Beneficiary bank", promoTitle: "Open a Revolut account", promoSub: "Home or away, local or global: move freely between countries and currencies.\nSign up for free in a flash", cta: "Get the app" },
+      "en-US": { modal: "Language", sender: "Sent by {sender}", status: "Completed · 11 Dec, 15:04", reason: "Memo", timeline: "Transfer completed", s1: "Verified by Revolut", d1: "11 Dec, 15:04", s2: "Sent to recipient's bank", d2: "11 Dec, 15:04", s3: "Received by recipient's bank", d3: "11 Dec, 15:04 · The transfer was completed by Revolut and funds are with the beneficiary's bank.", ben: "Beneficiary name", bank: "Beneficiary bank", promoTitle: "Open a Revolut account", promoSub: "Home or away, local or global: move freely between countries and currencies.\nSign up for free in a flash", cta: "Get the app" },
+      es: { modal: "Idioma", sender: "Enviado por {sender}", status: "Completada · 11 dic, 15:04", reason: "Concepto", timeline: "Transferencia completada", s1: "Verificado por Revolut", d1: "11 dic, 15:04", s2: "Enviado al banco del destinatario", d2: "11 dic, 15:04", s3: "Recibido por el banco del destinatario", d3: "11 dic, 15:04 · Revolut completó la transferencia y los fondos están en el banco del beneficiario.", ben: "Nombre del beneficiario", bank: "Banco del beneficiario", promoTitle: "Abre una cuenta Revolut", promoSub: "En casa o en el extranjero, a nivel local o global: muévete libremente.\nRegístrate gratis en un momento", cta: "Descarga la app" },
+      fr: { modal: "Langue", sender: "Envoyé par {sender}", status: "Terminé · 11 déc., 15:04", reason: "Référence", timeline: "Virement terminé", s1: "Vérifié par Revolut", d1: "11 déc., 15:04", s2: "Envoyé à la banque du destinataire", d2: "11 déc., 15:04", s3: "Reçu par la banque du destinataire", d3: "11 déc., 15:04 · Le virement a été effectué par Revolut et les fonds sont auprès de la banque du bénéficiaire.", ben: "Nom du bénéficiaire", bank: "Banque du bénéficiaire", promoTitle: "Ouvrez un compte Revolut", promoSub: "Chez vous ou à l'étranger, localement ou mondialement: circulez librement.\nInscrivez-vous gratuitement en un instant", cta: "Télécharger l'app" },
+      hr: { modal: "Jezik", sender: "Poslao/poslala {sender}", status: "Dovršeno · 11. pro, 15:04", reason: "Opis", timeline: "Prijenos dovršen", s1: "Provjerio Revolut", d1: "11. pro, 15:04", s2: "Poslano banci primatelja", d2: "11. pro, 15:04", s3: "Zaprimila banka primatelja", d3: "11. pro, 15:04 · Revolut je dovršio prijenos i sredstva su kod banke korisnika.", ben: "Ime korisnika", bank: "Banka korisnika", promoTitle: "Otvorite Revolut račun", promoSub: "Kod kuće ili u inozemstvu, lokalno ili globalno: slobodno se krećite.\nRegistrirajte se besplatno u trenu", cta: "Preuzmite aplikaciju" },
+      hu: { modal: "Nyelv", sender: "Küldte: {sender}", status: "Befejezve · dec. 11., 15:04", reason: "Közlemény", timeline: "Átutalás befejezve", s1: "A Revolut ellenőrizte", d1: "dec. 11., 15:04", s2: "Elküldve a címzett bankjának", d2: "dec. 11., 15:04", s3: "Megérkezett a címzett bankjához", d3: "dec. 11., 15:04 · A Revolut befejezte az átutalást, az összeg a kedvezményezett bankjánál van.", ben: "Kedvezményezett neve", bank: "Kedvezményezett bankja", promoTitle: "Nyisson Revolut-számlát", promoSub: "Otthon vagy külföldön, helyben vagy globálisan: mozogjon szabadon.\nRegisztráljon ingyen egy pillanat alatt", cta: "Az app letöltése" },
+      it: { modal: "Lingua", sender: "Inviato da {sender}", status: "Transazione completata · 11 dic, 15:04", reason: "Causale", timeline: "Bonifico completato", s1: "Verificato da Revolut", d1: "11 dic, 15:04", s2: "Inviato alla banca del destinatario", d2: "11 dic, 15:04", s3: "Ricevuto dalla banca del destinatario", d3: "11 dic, 15:04 · Il bonifico è stato completato da Revolut e i fondi sono presso la banca del beneficiario. Alcune banche potrebbero impiegare più tempo per accreditare i fondi sul conto del beneficiario. Contatta la banca del beneficiario in caso di domande.", ben: "Nome del beneficiario", bank: "Banca del beneficiario", promoTitle: "Apri un conto Revolut", promoSub: "A casa o all'estero, a livello locale o globale: muoviti liberamente tra paesi e valute.\nRegistrati gratuitamente in un attimo", cta: "Scarica l'app" },
+      ja: { modal: "言語", sender: "送信元：{sender}", status: "完了 · 12月11日 15:04", reason: "摘要", timeline: "送金完了", s1: "Revolutで確認済み", d1: "12月11日 15:04", s2: "受取人の銀行へ送信済み", d2: "12月11日 15:04", s3: "受取人の銀行で受領済み", d3: "12月11日 15:04 · Revolutでの送金は完了し、資金は受取人銀行にあります。", ben: "受取人名", bank: "受取人銀行", promoTitle: "Revolut口座を開設", promoSub: "国内でも海外でも、ローカルでもグローバルでも自由に。\nすぐに無料で登録", cta: "アプリを入手" },
+      lt: { modal: "Kalba", sender: "Siuntė {sender}", status: "Baigta · gruodžio 11 d., 15:04", reason: "Paskirtis", timeline: "Pavedimas baigtas", s1: "Patikrino „Revolut“", d1: "gruodžio 11 d., 15:04", s2: "Išsiųsta gavėjo bankui", d2: "gruodžio 11 d., 15:04", s3: "Gauta gavėjo banko", d3: "gruodžio 11 d., 15:04 · „Revolut“ pavedimą baigė, lėšos yra gavėjo banke.", ben: "Gavėjo pavadinimas", bank: "Gavėjo bankas", promoTitle: "Atidarykite „Revolut“ sąskaitą", promoSub: "Namuose ar užsienyje, vietoje ar pasaulyje: keliaukite laisvai.\nUžsiregistruokite nemokamai akimirksniu", cta: "Atsisiųsti programėlę" },
+      lv: { modal: "Valoda", sender: "Nosūtīja {sender}", status: "Pabeigts · 11. dec., 15:04", reason: "Mērķis", timeline: "Pārskaitījums pabeigts", s1: "Pārbaudīja Revolut", d1: "11. dec., 15:04", s2: "Nosūtīts saņēmēja bankai", d2: "11. dec., 15:04", s3: "Saņemts saņēmēja bankā", d3: "11. dec., 15:04 · Revolut pārskaitījumu pabeidza, un līdzekļi atrodas saņēmēja bankā.", ben: "Saņēmēja nosaukums", bank: "Saņēmēja banka", promoTitle: "Atveriet Revolut kontu", promoSub: "Mājās vai ārvalstīs, lokāli vai globāli: pārvietojieties brīvi.\nReģistrējieties bez maksas acumirklī", cta: "Lejupielādēt lietotni" },
+      nb: { modal: "Språk", sender: "Sendt av {sender}", status: "Fullført · 11. des., 15:04", reason: "Melding", timeline: "Overføring fullført", s1: "Bekreftet av Revolut", d1: "11. des., 15:04", s2: "Sendt til mottakerens bank", d2: "11. des., 15:04", s3: "Mottatt av mottakerens bank", d3: "11. des., 15:04 · Overføringen ble fullført av Revolut, og midlene er hos mottakerens bank.", ben: "Mottakers navn", bank: "Mottakers bank", promoTitle: "Åpne en Revolut-konto", promoSub: "Hjemme eller i utlandet, lokalt eller globalt: beveg deg fritt.\nRegistrer deg gratis på et øyeblikk", cta: "Last ned appen" },
+      nl: { modal: "Taal", sender: "Verzonden door {sender}", status: "Voltooid · 11 dec, 15:04", reason: "Omschrijving", timeline: "Overboeking voltooid", s1: "Geverifieerd door Revolut", d1: "11 dec, 15:04", s2: "Verzonden naar de bank van de ontvanger", d2: "11 dec, 15:04", s3: "Ontvangen door de bank van de ontvanger", d3: "11 dec, 15:04 · De overboeking is voltooid door Revolut en het geld staat bij de bank van de begunstigde.", ben: "Naam van begunstigde", bank: "Bank van begunstigde", promoTitle: "Open een Revolut-rekening", promoSub: "Thuis of in het buitenland, lokaal of wereldwijd: beweeg vrij.\nMeld je in een oogwenk gratis aan", cta: "Download de app" },
+      pl: { modal: "Język", sender: "Wysłano przez {sender}", status: "Zakończono · 11 gru, 15:04", reason: "Tytuł", timeline: "Przelew zakończony", s1: "Zweryfikowano przez Revolut", d1: "11 gru, 15:04", s2: "Wysłano do banku odbiorcy", d2: "11 gru, 15:04", s3: "Odebrano przez bank odbiorcy", d3: "11 gru, 15:04 · Revolut zakończył przelew, a środki znajdują się w banku beneficjenta.", ben: "Nazwa beneficjenta", bank: "Bank beneficjenta", promoTitle: "Otwórz konto Revolut", promoSub: "W kraju i za granicą, lokalnie lub globalnie: poruszaj się swobodnie.\nZarejestruj się za darmo w jednej chwili", cta: "Pobierz aplikację" },
+      pt: { modal: "Idioma", sender: "Enviado por {sender}", status: "Concluída · 11 dez, 15:04", reason: "Referência", timeline: "Transferência concluída", s1: "Verificado pela Revolut", d1: "11 dez, 15:04", s2: "Enviado para o banco do destinatário", d2: "11 dez, 15:04", s3: "Recebido pelo banco do destinatário", d3: "11 dez, 15:04 · A transferência foi concluída pela Revolut e os fundos estão no banco do beneficiário.", ben: "Nome do beneficiário", bank: "Banco do beneficiário", promoTitle: "Abra uma conta Revolut", promoSub: "Em casa ou no estrangeiro, local ou global: mova-se livremente.\nRegiste-se gratuitamente num instante", cta: "Obter a aplicação" },
+      "pt-BR": { modal: "Idioma", sender: "Enviado por {sender}", status: "Concluída · 11 dez, 15:04", reason: "Descrição", timeline: "Transferência concluída", s1: "Verificado pela Revolut", d1: "11 dez, 15:04", s2: "Enviado ao banco do destinatário", d2: "11 dez, 15:04", s3: "Recebido pelo banco do destinatário", d3: "11 dez, 15:04 · A transferência foi concluída pela Revolut e os recursos estão no banco do beneficiário.", ben: "Nome do beneficiário", bank: "Banco do beneficiário", promoTitle: "Abra uma conta Revolut", promoSub: "No Brasil ou no exterior, local ou global: movimente-se livremente.\nCadastre-se gratuitamente em um instante", cta: "Baixar o app" },
+      ro: { modal: "Limbă", sender: "Trimis de {sender}", status: "Finalizat · 11 dec., 15:04", reason: "Detalii", timeline: "Transfer finalizat", s1: "Verificat de Revolut", d1: "11 dec., 15:04", s2: "Trimis către banca destinatarului", d2: "11 dec., 15:04", s3: "Primit de banca destinatarului", d3: "11 dec., 15:04 · Transferul a fost finalizat de Revolut, iar fondurile se află la banca beneficiarului.", ben: "Numele beneficiarului", bank: "Banca beneficiarului", promoTitle: "Deschide un cont Revolut", promoSub: "Acasă sau în străinătate, local sau global: circulă liber.\nÎnscrie-te gratuit într-o clipă", cta: "Descarcă aplicația" },
+      ru: { modal: "Язык", sender: "Отправлено: {sender}", status: "Завершено · 11 дек, 15:04", reason: "Назначение", timeline: "Перевод завершён", s1: "Проверено Revolut", d1: "11 дек, 15:04", s2: "Отправлено в банк получателя", d2: "11 дек, 15:04", s3: "Получено банком получателя", d3: "11 дек, 15:04 · Revolut завершил перевод, средства находятся в банке бенефициара.", ben: "Имя бенефициара", bank: "Банк бенефициара", promoTitle: "Откройте счёт Revolut", promoSub: "Дома или за рубежом, локально или глобально: свободно.\nЗарегистрируйтесь бесплатно за минуту", cta: "Скачать приложение" },
+      sk: { modal: "Jazyk", sender: "Odoslal(a) {sender}", status: "Dokončené · 11. dec, 15:04", reason: "Účel", timeline: "Prevod dokončený", s1: "Overené spoločnosťou Revolut", d1: "11. dec, 15:04", s2: "Odoslané do banky príjemcu", d2: "11. dec, 15:04", s3: "Prijaté bankou príjemcu", d3: "11. dec, 15:04 · Revolut prevod dokončil a prostriedky sú v banke príjemcu.", ben: "Meno príjemcu", bank: "Banka príjemcu", promoTitle: "Otvorte si účet Revolut", promoSub: "Doma aj v zahraničí, lokálne aj globálne: pohybujte sa slobodne.\nZaregistrujte sa zadarmo raz-dva", cta: "Stiahnuť aplikáciu" },
+      sv: { modal: "Språk", sender: "Skickat av {sender}", status: "Slutförd · 11 dec, 15:04", reason: "Referens", timeline: "Överföringen slutförd", s1: "Verifierad av Revolut", d1: "11 dec, 15:04", s2: "Skickad till mottagarens bank", d2: "11 dec, 15:04", s3: "Mottagen av mottagarens bank", d3: "11 dec, 15:04 · Överföringen slutfördes av Revolut och medlen finns hos mottagarens bank.", ben: "Mottagarens navn", bank: "Mottagarens bank", promoTitle: "Öppna ett Revolut-konto", promoSub: "Hemma eller utomlands, lokalt eller globalt: rör dig fritt.\nRegistrera dig kostnadsfritt på ett ögonblick", cta: "Skaffa appen" }
+    };
 
-    const langOpenBtn = document.getElementById("langOpenBtn");
+    const params = new URLSearchParams(window.location.search);
+    const config = {
+      sender: (params.get("sender") || "Bianca M").trim(),
+      amountRaw: params.get("amount"),
+      currency: (params.get("currency") || "EUR").toUpperCase(),
+      reason: (params.get("ref") || "Clothes").trim(),
+      beneficiary: (params.get("ben") || "Xuzhou Meiwutong Trading Co Ltd").trim(),
+      iban: (params.get("iban") || "DE42 2022 XXXX XXXX XX46 61").trim(),
+      bic: (params.get("bic") || "SXPYDEHH").trim(),
+      initialLang: params.get("lang") || "it"
+    };
+
+    let currentLang = LANGS.some((l) => l.code === config.initialLang) ? config.initialLang : "it";
+    let lastFocusedEl = null;
+
+    const langTrigger = document.getElementById("langTrigger");
+    const activeFlagWrap = document.getElementById("activeFlagWrap");
+    const activeLangText = document.getElementById("activeLangText");
     const langModal = document.getElementById("langModal");
-    const langCloseBtn = document.getElementById("langCloseBtn");
-    const langList = document.getElementById("langList");
-    const activeFlagImg = document.getElementById("activeFlagImg");
-    const activeLangName = document.getElementById("activeLangName");
+    const modalClose = document.getElementById("modalClose");
+    const modalList = document.getElementById("modalList");
 
-    function flagUrl(cc) {
-      return `https://flagcdn.com/w80/${cc}.png`;
+    function buildFlagMarkup(lang, showCheck) {
+      const url = `https://flagcdn.com/w80/${lang.cc}.png`;
+      const fallbackText = lang.cc.toUpperCase();
+      return `
+        <img
+          src="${url}"
+          alt="${lang.name}"
+          loading="lazy"
+          onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-fallback',textContent:'${fallbackText}'}))"
+        />
+        ${showCheck ? '<span class="flag-check" aria-hidden="true">✓</span>' : ""}
+      `;
     }
 
-    function applyLanguage(code) {
-      currentCode = code;
-      const lang = LANGUAGES.find((l) => l.code === code) || LANGUAGES.find((l) => l.code === "en");
-      const t = TRANSLATIONS[code] || TRANSLATIONS.en;
+    function formatAmount(locale, currency, rawAmount) {
+      const parsed = rawAmount !== null ? Number(rawAmount) : 420;
+      if (!Number.isFinite(parsed)) return "420 €";
+      try {
+        return new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: parsed % 1 === 0 ? 0 : 2
+        }).format(parsed);
+      } catch {
+        return `${parsed} €`;
+      }
+    }
+
+    function getInitials(name) {
+      const parts = name.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "BM";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function applyLang(code) {
+      currentLang = code;
+      const meta = LANGS.find((l) => l.code === code) || LANGS.find((l) => l.code === "it");
+      const t = I18N[code] || I18N.it;
+      const baseCode = code.split("-")[0].toLowerCase();
 
       document.documentElement.lang = code;
-      activeFlagImg.src = flagUrl(lang.cc);
-      activeFlagImg.alt = lang.name;
-      activeLangName.textContent = lang.name;
+      document.documentElement.dir = RTL_CODES.has(baseCode) ? "rtl" : "ltr";
 
-      document.getElementById("t-subtitle").textContent = t.subtitle;
-      document.getElementById("t-status-date").textContent = t.statusDate;
-      document.getElementById("t-reason-label").textContent = t.reasonLabel;
-      document.getElementById("t-timeline-title").textContent = t.timelineTitle;
-      document.getElementById("t-step1-title").textContent = t.step1Title;
-      document.getElementById("t-step1-date").textContent = t.step1Date;
-      document.getElementById("t-step2-title").textContent = t.step2Title;
-      document.getElementById("t-step2-date").textContent = t.step2Date;
-      document.getElementById("t-step3-title").textContent = t.step3Title;
-      document.getElementById("t-step3-desc").textContent = t.step3Desc;
-      document.getElementById("t-beneficiary-label").textContent = t.beneficiaryLabel;
-      document.getElementById("t-bank-label").textContent = t.bankLabel;
-      document.getElementById("t-promo-title").textContent = t.promoTitle;
-      document.getElementById("t-promo-desc").innerHTML = t.promoDesc.replace(/\n/g, "<br>");
-      document.getElementById("t-app-btn").textContent = t.appBtn;
-      document.getElementById("langModalTitle").textContent = t.modalTitle;
+      activeFlagWrap.innerHTML = buildFlagMarkup(meta, false);
+      activeLangText.textContent = meta.name;
 
-      renderList();
+      document.getElementById("i18n-avatar").textContent = getInitials(config.sender);
+      document.getElementById("i18n-sender").textContent = t.sender.replace("{sender}", config.sender);
+      document.getElementById("i18n-amount").textContent = formatAmount(code, config.currency, config.amountRaw);
+      document.getElementById("i18n-status").textContent = t.status;
+      document.getElementById("i18n-reason-label").textContent = t.reason;
+      document.getElementById("i18n-reason-value").textContent = config.reason;
+      document.getElementById("i18n-timeline-title").textContent = t.timeline;
+      document.getElementById("i18n-step1-title").textContent = t.s1;
+      document.getElementById("i18n-step1-date").textContent = t.d1;
+      document.getElementById("i18n-step2-title").textContent = t.s2;
+      document.getElementById("i18n-step2-date").textContent = t.d2;
+      document.getElementById("i18n-step3-title").textContent = t.s3;
+      document.getElementById("i18n-step3-desc").textContent = t.d3;
+      document.getElementById("i18n-ben-name").textContent = t.ben;
+      document.getElementById("i18n-ben-value").textContent = config.beneficiary;
+      document.getElementById("i18n-ben-bank").textContent = t.bank;
+      document.getElementById("i18n-iban-value").textContent = config.iban;
+      document.getElementById("i18n-bic-value").textContent = config.bic;
+      document.getElementById("i18n-promo-title").textContent = t.promoTitle;
+      document.getElementById("i18n-promo-sub").innerHTML = t.promoSub.replace(/\n/g, "<br />");
+      document.getElementById("i18n-promo-btn").textContent = t.cta;
+      document.getElementById("modalTitle").textContent = t.modal;
+
+      renderModalList();
     }
 
-    function renderList() {
-      langList.innerHTML = "";
-      LANGUAGES.forEach((lang) => {
-        const isActive = lang.code === currentCode;
+    function renderModalList() {
+      modalList.innerHTML = "";
+      LANGS.forEach((lang) => {
+        const active = lang.code === currentLang;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `lang-item ${isActive ? "active" : ""}`;
+        btn.className = `modal-option ${active ? "active" : ""}`;
+        btn.setAttribute("aria-pressed", String(active));
         btn.innerHTML = `
-          <span class="flag-wrap">
-            <img class="flag-img" src="${flagUrl(lang.cc)}" alt="${lang.name}">
-            ${isActive ? '<span class="check-badge">✓</span>' : ""}
-          </span>
+          <span class="flag-circle">${buildFlagMarkup(lang, active)}</span>
           <span>${lang.name}</span>
         `;
         btn.addEventListener("click", () => {
-          applyLanguage(lang.code);
-          langModal.classList.remove("open");
-          langModal.setAttribute("aria-hidden", "true");
+          applyLang(lang.code);
+          closeModal();
         });
-        langList.appendChild(btn);
+        modalList.appendChild(btn);
       });
     }
 
-    langOpenBtn.addEventListener("click", () => {
-      renderList();
+    function openModal() {
+      lastFocusedEl = document.activeElement;
+      renderModalList();
       langModal.classList.add("open");
       langModal.setAttribute("aria-hidden", "false");
-    });
+      langTrigger.setAttribute("aria-expanded", "true");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
+    }
 
-    langCloseBtn.addEventListener("click", () => {
+    function closeModal() {
       langModal.classList.remove("open");
       langModal.setAttribute("aria-hidden", "true");
-    });
+      langTrigger.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
 
+    langTrigger.addEventListener("click", openModal);
+    modalClose.addEventListener("click", closeModal);
     langModal.addEventListener("click", (e) => {
-      if (e.target === langModal) {
-        langModal.classList.remove("open");
-        langModal.setAttribute("aria-hidden", "true");
+      if (e.target === langModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langModal.classList.contains("open")) {
+        closeModal();
       }
     });
 
-    applyLanguage("en");
+    applyLang(currentLang);
   </script>
 </body>
 </html>
