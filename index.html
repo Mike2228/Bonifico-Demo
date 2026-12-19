@@ -6,8 +6,6 @@
   <title>Dettaglio Transazione</title>
   <style>
     :root {
-      --bg-glow: #142a72;
-      --bg-top: #050919;
       --bg-base: #020306;
       --card-bg: #151820;
       --card-bg-hover: #191d27;
@@ -72,7 +70,6 @@
       }
     }
 
-    /* Header transazione */
     .tx-header {
       display: flex;
       flex-direction: column;
@@ -125,7 +122,6 @@
       fill: none;
     }
 
-    /* Segoe UI 10.5pt (= 14px) */
     .tx-sender {
       font-size: 10.5pt;
       font-weight: 400;
@@ -133,7 +129,6 @@
       margin-bottom: 6px;
     }
 
-    /* 42pt, grassetto ridotto */
     .tx-amount {
       font-size: 42pt;
       font-weight: 600;
@@ -150,7 +145,6 @@
       color: var(--text-secondary);
     }
 
-    /* Card base */
     .card {
       width: 100%;
       background: var(--card-bg);
@@ -179,7 +173,6 @@
       color: var(--text-primary);
     }
 
-    /* Timeline bonifico */
     .timeline-head {
       font-size: 10.5pt;
       font-weight: 400;
@@ -243,7 +236,6 @@
       line-height: 1.48;
     }
 
-    /* Dettagli beneficiario */
     .detail-row {
       display: flex;
       justify-content: space-between;
@@ -292,7 +284,6 @@
       display: block;
     }
 
-    /* Banner promozionale */
     .promo {
       position: relative;
       width: 100%;
@@ -301,8 +292,8 @@
       margin-top: 2px;
       margin-bottom: 24px;
       background:
-        radial-gradient(circle at 80% 52%, rgba(255, 255, 255, 0.1) 0%, rgba(21, 24, 32, 0) 58%),
-        linear-gradient(92deg, #10131a 0%, #161a24 55%, #202634 100%);
+        radial-gradient(circle at 84% 52%, rgba(255, 255, 255, 0.09) 0%, rgba(18, 21, 28, 0) 58%),
+        linear-gradient(92deg, #10131a 0%, #151922 58%, #1d2330 100%);
       border: 1px solid rgba(255, 255, 255, 0.085);
       min-height: 174px;
       display: flex;
@@ -312,8 +303,8 @@
     .promo-body {
       position: relative;
       z-index: 2;
-      width: 56%;
-      padding: 24px 14px 24px 24px;
+      width: 62%;
+      padding: 24px 18px 24px 24px;
     }
 
     .promo-title {
@@ -356,26 +347,26 @@
       transform: scale(0.97);
     }
 
-    /* Grafica monete nel banner */
     .promo-art {
       position: absolute;
       top: 0;
       inset-inline-end: 0;
-      width: 50%;
+      width: 48%;
       height: 100%;
       z-index: 1;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 50%);
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 22%, #000 50%);
     }
 
-    .promo-art svg {
+    .promo-img {
       width: 100%;
       height: 100%;
       display: block;
+      object-fit: cover;
+      object-position: 78% center;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000 54%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000 54%);
     }
 
-    /* Selettore lingua footer */
     .lang-trigger {
       display: inline-flex;
       align-items: center;
@@ -446,7 +437,6 @@
       fill: none;
     }
 
-    /* Modale lingua */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -572,14 +562,14 @@
         padding: 15px 18px;
       }
       .promo-body {
-        width: 66%;
-        padding: 18px 10px 18px 18px;
+        width: 72%;
+        padding: 18px 14px 18px 18px;
       }
       .promo-title {
         font-size: 14pt;
       }
       .promo-art {
-        width: 48%;
+        width: 46%;
       }
     }
   </style>
@@ -693,42 +683,13 @@
         </a>
       </div>
 
-      <div class="promo-art" aria-hidden="true">
-        <svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="coinGlow" cx="68%" cy="55%" r="58%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="coinBody" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#5d667a"/>
-              <stop offset="48%" stop-color="#2a303c"/>
-              <stop offset="100%" stop-color="#11141c"/>
-            </linearGradient>
-            <linearGradient id="coinEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#d4dce8" stop-opacity="0.72"/>
-              <stop offset="55%" stop-color="#4d5566" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#161a24" stop-opacity="0.25"/>
-            </linearGradient>
-          </defs>
-          <rect width="360" height="190" fill="url(#coinGlow)"/>
-          <g transform="translate(178, 12) rotate(12)">
-            <ellipse cx="64" cy="140" rx="58" ry="20" fill="#000000" opacity="0.5"/>
-            <g transform="translate(0, 74)">
-              <ellipse cx="64" cy="24" rx="58" ry="52" fill="url(#coinBody)" stroke="url(#coinEdge)" stroke-width="4.5"/>
-              <ellipse cx="64" cy="24" rx="43" ry="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
-            </g>
-            <g transform="translate(24, 38)">
-              <ellipse cx="64" cy="24" rx="58" ry="52" fill="url(#coinBody)" stroke="url(#coinEdge)" stroke-width="4.5"/>
-              <ellipse cx="64" cy="24" rx="43" ry="38" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
-            </g>
-            <g transform="translate(48, 2)">
-              <ellipse cx="64" cy="24" rx="58" ry="52" fill="url(#coinBody)" stroke="url(#coinEdge)" stroke-width="5"/>
-              <ellipse cx="64" cy="24" rx="42" ry="37" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2"/>
-              <text x="64" y="42" text-anchor="middle" fill="#e2e8f2" fill-opacity="0.82" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700">R</text>
-            </g>
-          </g>
-        </svg>
+      <div class="promo-art">
+        <img
+          class="promo-img"
+          src="assets/revolut-coins.png"
+          alt=""
+          onerror="this.parentElement.style.display='none'"
+        />
       </div>
     </section>
 
